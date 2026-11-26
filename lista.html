@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lista · B-Day Season</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0c0517;color:#f3e8ff;padding:20px 16px 60px}
+  h1{font-size:22px;margin:0 0 4px;color:#e879f9}
+  .sub{color:#a78bba;font-size:14px;margin:0 0 20px}
+  .card{background:#1a0d2e;border:1px solid #4c1d95;border-radius:16px;padding:16px;margin-bottom:14px}
+  input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #6b21a8;background:#0c0517;color:#fff;font-size:16px}
+  button{padding:10px 14px;border-radius:12px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+  button.ghost{background:#2e1065;border:1px solid #6b21a8}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .tab{padding:8px 12px;border-radius:999px;background:#2e1065;border:1px solid #6b21a8;font-weight:700;font-size:13px;cursor:pointer}
+  .tab.on{background:#e879f9;color:#1a0533}
+  .day h2{margin:0;font-size:18px}
+  .count{color:#f9a8d4;font-weight:800;font-size:14px;margin:4px 0 10px}
+  ol{margin:0;padding-left:22px;line-height:1.7}
+  .host{color:#fff;font-weight:700}
+  .guest{color:#d8b4fe}
+  .meta{color:#a78bba;font-size:12px}
+  .err{color:#fca5a5;font-weight:700;margin-top:8px}
+  .recado{font-size:13px;color:#fbcfe8;margin-top:4px}
+  .split{display:flex;gap:14px;font-size:13px;color:#c4b5fd;margin-bottom:8px}
+</style>
+</head>
+<body>
+  <h1>Lista de confirmados 💜</h1>
+  <p class="sub">B-Day Season · só pra você</p>
+
+  <div class="card" id="login">
+    <label for="senha" class="meta">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password">
+    <div class="row"><button id="entrar">Ver lista</button></div>
+    <div class="err" id="err" hidden></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="row"><button class="ghost" id="atualizar">Atualizar</button></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="conteudo"></div>
+  </div>
+
+<script>
+const DIAS = [
+  ['porta', 'Porta Aberta · dom 29/11'],
+  ['qui', 'Bday Oficial · qui 03/12'],
+  ['sex', 'Main Day · sex 04/12'],
+  ['dom', 'Viela · dom 06/12'],
+];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ini = g => (g || '?').charAt(0).toUpperCase();
+let dados = null, aba = 'porta';
+
+async function carregar() {
+  const senha = $('#senha').value.trim() || sessionStorage.getItem('lista-senha') || '';
+  $('#err').hidden = true;
+  try {
+    const r = await fetch('/api/confirmados?senha=' + encodeURIComponent(senha), { cache: 'no-store' });
+    if (r.status === 401) throw new Error('Senha errada 😅');
+    if (!r.ok) throw new Error('Não consegui carregar a lista agora.');
+    dados = await r.json();
+    try { sessionStorage.setItem('lista-senha', senha); } catch (e) {}
+    $('#login').hidden = true; $('#app').hidden = false;
+    render();
+  } catch (e) {
+    $('#err').textContent = e.message; $('#err').hidden = false;
+  }
+}
+
+function nomesDoDia(k) {
+  const out = [];
+  dados.pessoas.filter(p => p.pessoas && p.pessoas[k]).forEach(p => {
+    out.push({ nome: p.nome, genero: p.genero, host: true, tel: p.tel, recado: p.recado, quando: p.quando });
+    (p.listas && p.listas[k] || []).forEach(g => out.push({ nome: g.nome, genero: g.genero, host: false, de: p.nome }));
+  });
+  return out;
+}
+
+function render() {
+  $('#tabs').innerHTML = DIAS.map(([k, label]) =>
+    `<span class="tab ${k === aba ? 'on' : ''}" data-k="${k}">${esc(label.split(' · ')[0])} (${nomesDoDia(k).length})</span>`).join('') +
+    `<span class="tab ${aba === 'todos' ? 'on' : ''}" data-k="todos">Quem confirmou (${dados.pessoas.length})</span>`;
+
+  if (aba === 'todos') {
+    $('#conteudo').innerHTML = `<div class="card">${dados.pessoas.length ? dados.pessoas.map(p => `
+      <div style="padding:8px 0;border-bottom:1px solid #2e1065">
+        <div class="host">${esc(p.nome)} (${esc(ini(p.genero))})</div>
+        <div class="meta">${esc(p.tel)} · ${esc(DIAS.filter(([k]) => p.pessoas && p.pessoas[k]).map(([, l]) => l.split(' · ')[0]).join(', '))} · ${esc(new Date(p.quando).toLocaleString('pt-BR'))}</div>
+        ${p.recado ? `<div class="recado">💌 ${esc(p.recado)}</div>` : ''}
+      </div>`).join('') : '<div class="meta">Ninguém confirmou ainda.</div>'}</div>`;
+    return;
+  }
+
+  const label = DIAS.find(([k]) => k === aba)[1];
+  const lista = nomesDoDia(aba);
+  const f = lista.filter(x => ini(x.genero) === 'F').length, m = lista.filter(x => ini(x.genero) === 'M').length;
+  $('#conteudo').innerHTML = `<div class="card day">
+    <h2>${esc(label)}</h2>
+    <div class="count">${lista.length} ${lista.length === 1 ? 'pessoa' : 'pessoas'}</div>
+    <div class="split"><span>Feminino: ${f}</span><span>Masculino: ${m}</span></div>
+    ${lista.length ? `<ol>${lista.map(x => `<li class="${x.host ? 'host' : 'guest'}">${esc(x.nome)} (${esc(ini(x.genero))})${x.host ? '' : ` <span class="meta">· com ${esc(x.de)}</span>`}</li>`).join('')}</ol>` : '<div class="meta">Ninguém nesse dia ainda.</div>'}
+    <div class="row">
+      <button id="copiar">Copiar lista</button>
+      <button class="ghost" id="copiar-f">Só feminino</button>
+      <button class="ghost" id="copiar-m">Só masculino</button>
+    </div>
+  </div>`;
+  const copiar = async (filtro, btn) => {
+    const t = lista.filter(x => !filtro || ini(x.genero) === filtro).map(x => x.nome).join('\n');
+    try { await navigator.clipboard.writeText(t); btn.textContent = 'Copiado! ✓'; }
+    catch (e) { btn.textContent = 'Não deu pra copiar'; }
+    setTimeout(render, 1500);
+  };
+  $('#copiar').onclick = e => copiar('', e.target);
+  $('#copiar-f').onclick = e => copiar('F', e.target);
+  $('#copiar-m').onclick = e => copiar('M', e.target);
+}
+
+$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) { aba = t.dataset.k; render(); } });
+$('#entrar').onclick = carregar;
+$('#senha').addEventListener('keydown', e => { if (e.key === 'Enter') carregar(); });
+$('#atualizar').onclick = carregar;
+if (sessionStorage.getItem('lista-senha')) carregar();
+</script>
+</body>
+</html>
