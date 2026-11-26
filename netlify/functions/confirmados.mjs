@@ -1,8 +1,10 @@
-// Contador de confirmados da B-Day Season (Netlify Functions + Netlify Blobs)
-// GET  /api/confirmados  -> { porta, qui, sex, dom, total }
-// POST /api/confirmados  -> { tel, pessoas: { porta: 3, sex: 1 } }
+// Contador + lista de confirmados da B-Day Season (Netlify Functions + Netlify Blobs)
+// GET  /api/confirmados                 -> { porta, qui, sex, dom, total }
+// GET  /api/confirmados?senha=XXXX      -> lista completa (pra página lista.html)
+// POST /api/confirmados                 -> { tel, nome, genero, pessoas: {porta: 3}, listas: {porta: [{nome, genero}]}, recado }
 import { getStore } from "@netlify/blobs";
 
+const SENHA = "isabea0312"; // senha da página lista.html — pode trocar
 const DIAS = ["porta", "qui", "sex", "dom"];
 const MAX_POR_DIA = 30;
 const json = (body, status = 200) =>
@@ -10,15 +12,29 @@ const json = (body, status = 200) =>
     status,
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
-
 const vazio = () => Object.fromEntries(DIAS.map((d) => [d, 0]));
 const comTotal = (t) => ({ ...t, total: DIAS.reduce((s, d) => s + (t[d] || 0), 0) });
+const txt = (v, n = 80) => String(v || "").replace(/[<>]/g, "").trim().slice(0, n);
 
 export default async (req) => {
   const store = getStore({ name: "bday-confirmados", consistency: "strong" });
   const totais = { ...vazio(), ...((await store.get("totais", { type: "json" })) || {}) };
+  const url = new URL(req.url);
 
-  if (req.method === "GET") return json(comTotal(totais));
+  if (req.method === "GET") {
+    if (url.searchParams.has("senha")) {
+      if (url.searchParams.get("senha") !== SENHA) return json({ erro: "senha" }, 401);
+      const { blobs } = await store.list({ prefix: "pessoa-" });
+      const pessoas = [];
+      for (const b of blobs) {
+        const p = await store.get(b.key, { type: "json" });
+        if (p && p.nome) pessoas.push(p);
+      }
+      pessoas.sort((a, b) => String(a.quando).localeCompare(String(b.quando)));
+      return json({ totais: comTotal(totais), pessoas });
+    }
+    return json(comTotal(totais));
+  }
   if (req.method !== "POST") return json({ erro: "método" }, 405);
 
   let body;
@@ -27,17 +43,28 @@ export default async (req) => {
   if (tel.length < 10) return json({ erro: "tel" }, 400);
 
   const novo = vazio();
+  const listas = {};
   for (const d of DIAS) {
     const n = Math.floor(Number(body.pessoas?.[d]) || 0);
     novo[d] = Math.max(0, Math.min(MAX_POR_DIA, n));
+    if (novo[d]) {
+      listas[d] = (Array.isArray(body.listas?.[d]) ? body.listas[d] : [])
+        .slice(0, MAX_POR_DIA)
+        .map((g) => ({ nome: txt(g?.nome), genero: txt(g?.genero, 12) }))
+        .filter((g) => g.nome);
+    }
   }
 
-  // Se a mesma pessoa confirmar de novo, troca a confirmação antiga pela nova (não conta duas vezes)
+  // Mesma pessoa confirmando de novo: troca a confirmação antiga pela nova (não conta duas vezes)
   const chave = "pessoa-" + tel;
-  const antigo = { ...vazio(), ...((await store.get(chave, { type: "json" })) || {}) };
-  for (const d of DIAS) totais[d] = Math.max(0, totais[d] - antigo[d] + novo[d]);
+  const antigo = (await store.get(chave, { type: "json" })) || {};
+  const antigoN = { ...vazio(), ...(antigo.pessoas || antigo) };
+  for (const d of DIAS) totais[d] = Math.max(0, totais[d] - (Number(antigoN[d]) || 0) + novo[d]);
 
-  await store.setJSON(chave, novo);
+  await store.setJSON(chave, {
+    tel, nome: txt(body.nome), genero: txt(body.genero, 12), pessoas: novo, listas,
+    recado: txt(body.recado, 300), quando: new Date().toISOString(),
+  });
   await store.setJSON("totais", totais);
   return json(comTotal(totais));
 };
