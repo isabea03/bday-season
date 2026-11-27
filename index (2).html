@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-DAY SEASON: ISA BEA</title>
+<meta property="og:title" content="B-Day Season: Isa Bea ✨ 03 a 06/12">
+<meta property="og:description" content="Quatro noites, um bonde e pós em todas 👀 Confirma presença e bora!">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@0.263.0/dist/umd/lucide.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&family=Special+Elite&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa, convite de tour de show, energia alta
+   IDEA: pôster de turnê com itinerário de 4 datas e selos colecionáveis
+   PICTURE: hero com nome gigante + contagem; mapa ilustrado da semana
+   COLOUR/TYPE: noite roxa (capa), um acento por dia; Unbounded + Inter
+   LAYOUT: hero, mapa, 4 dias alternados, lista & moral, RSVP, rodapé */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.count-pill{display:inline-flex;align-items:center;gap:4px;margin:4px 0 12px;padding:5px 12px;border-radius:999px;background:rgba(255,62,165,.16);border:1px solid rgba(255,62,165,.55);color:#ffd1ea;font-weight:800;font-size:13px}
+.count-corner{position:absolute;top:8px;right:10px;padding:2px 8px;border-radius:999px;background:#ff3ea5;color:#fff;font-weight:800;font-size:12px;box-shadow:0 4px 14px rgba(255,62,165,.4)}
+#date-checkboxes label{position:relative;padding-right:58px}
+.count-bubble{animation:stampIn .5s ease-out both;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.plus-one{position:fixed;bottom:90px;z-index:9999;font-family:'Unbounded',sans-serif;font-weight:900;color:#ff3ea5;text-shadow:0 0 14px rgba(255,62,165,.8),0 2px 0 #fff;pointer-events:none;animation:plusUp 2.6s ease-out both}
+@keyframes plusUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-40px) scale(1.1)}100%{transform:translateY(-70vh) scale(1);opacity:0}}
+html{scroll-padding-top:72px}
+body{font-family:'Inter',sans-serif;background:#0c0517;color:#f3f3f3;overflow-x:clip;margin:0}
+h1,h2,h3,h4,.display{font-family:'Unbounded','Inter',sans-serif}
+.glass-card{background:rgba(255,255,255,.035);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08)}
+.step{transition:opacity .4s ease}
+.theme-thursday{background:#0d0618}.theme-thursday .accent-text{color:#c084fc}.theme-thursday .border-accent{border-color:#a855f7}
+.theme-friday{background:#06140e}.theme-friday .accent-text{color:#34d399}.theme-friday .border-accent{border-color:#10b981}
+.pos-chip{display:inline-block;padding:6px 12px;border-radius:10px;border:1px dashed rgba(244,114,182,.6);color:#fbcfe8;font-weight:600;font-size:14px;background:rgba(236,72,153,.08)}
+.theme-saturday{background:#16121f}.theme-saturday .accent-text{color:#f5f3ff}.theme-saturday .border-accent{border-color:#ede9fe}
+.theme-sunday{background:#071113}.theme-sunday .accent-text{color:#38bdf8}.theme-sunday .border-accent{border-color:#06b6d4}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;transition:background .2s}
+.nav-btn:hover{background:rgba(255,255,255,.16)}
+.field{width:100%;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:16px;font-weight:500}
+.field:focus{outline:none;border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.25)}
+.field::placeholder{color:#6b6478}
+select.field option{background:#140b22}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
+.cd-num{font-variant-numeric:tabular-nums}
+/* Mapa */
+#rio-map text{font-family:'Inter',sans-serif}
+#rio-map .lbl{fill:#b9a3e8;fill-opacity:.55;font-size:14px;font-weight:500}
+#rio-map .stamp-txt{font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:2px}
+.stop{cursor:pointer;transition:opacity .7s ease,filter .7s ease}
+.stop:focus{outline:none}.stop:focus-visible .ring{stroke-width:5}
+.stop.future{opacity:.38;filter:grayscale(.75)}
+.stop:hover{opacity:1;filter:none}
+.pulse{transform-box:fill-box;transform-origin:center;opacity:0}
+.stop.today .pulse{animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(4);opacity:0}}
+.route{fill:none;stroke-width:3.5;stroke-linecap:round;transition:stroke .8s}
+.route.off{stroke:rgba(255,255,255,.16);stroke-dasharray:3 9}
+.route.on{stroke-dasharray:12 9;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-21}}
+.fog{transition:opacity 1.4s ease}
+@media(max-width:639px){#rio-map{min-width:760px}}
+.theme-porta{background:#170806}.theme-porta .accent-text{color:#fb7185}.theme-porta .border-accent{border-color:#ff5a3c}
+.sticker{filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.twinkle{animation:twinkle 1.8s ease-in-out infinite}.twinkle:nth-child(2n){animation-delay:.6s}.twinkle:nth-child(3n){animation-delay:1.1s}
+@keyframes twinkle{50%{opacity:.25}}
+.pp-slot{transition:transform .3s}.pp-slot.got{animation:stampIn .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{0%{transform:scale(1.6) rotate(-12deg);opacity:0}100%{transform:scale(1);opacity:1}}
+.polaroid{position:relative;background:#fff;padding:8px 8px 34px;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.55);transition:transform .35s ease}
+.polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;filter:saturate(1.08) contrast(1.04)}
+.polaroid.wide img{aspect-ratio:4/3}
+.polaroid::after{content:'';position:absolute;inset:8px 8px 34px;border-radius:2px;background:linear-gradient(160deg,rgba(168,85,247,.22),rgba(236,72,153,.08) 55%,rgba(0,0,0,0));mix-blend-mode:soft-light;pointer-events:none}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(15px,3.9vw,21px);line-height:1.1;color:#3b1670;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.polaroid:hover,.cutout:hover{transform:rotate(0) scale(1.04)!important;z-index:5}
+.cutout{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));transition:transform .35s ease}
+.cut-cap{position:absolute;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(16px,4.4vw,21px);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);white-space:nowrap;z-index:4}
+.tape{position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(233,213,255,.75);box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:2}
+.hero-b{top:92px}@media(min-width:640px){.hero-b{top:110px}}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:54px;min-height:52px;font-size:9.5px;font-weight:600;color:#a89bc2;border-radius:14px}
+#tabbar{left:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:3px}
+.tab.active{color:#fff}.tab.active svg{color:#e879f9}
+.tab-cta span{color:#f0abfc}
+#isa-bg{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:0;background:#1a0a33;overflow:hidden;will-change:transform}
+#isa-bg>div{position:absolute;inset:0}
+#isa-bg .bg-fill{inset:-40px;background:url(costas.jpg?v=3) center 20%/cover no-repeat;filter:blur(26px) brightness(.55) saturate(1.2)}
+#isa-bg .bg-img{background:url(costas.jpg?v=3) 55% -13vh/auto 74% no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 63%);mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 63%)}
+#isa-bg .bg-grad{background:linear-gradient(180deg,rgba(12,5,23,.2) 0%,rgba(12,5,23,0) 14%,rgba(12,5,23,0) 48%,rgba(12,5,23,.7) 68%,#0c0517 90%)}
+.hero-space{height:56svh}
+main,#rsvp,footer{position:relative;z-index:1;background:#0c0517}
+@media(min-width:900px){#isa-bg .bg-img{background-position:50% -10vh;background-size:auto 80%}.hero-space{height:56svh}}
+.perfil{font-family:'Unbounded','Inter',sans-serif;font-weight:900;font-size:clamp(17px,4.4vw,24px);line-height:1.15}
+.role-card.is-mine{box-shadow:0 0 0 3px #e879f9,0 20px 60px rgba(232,121,249,.25)}
+.quiz-opt{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font-weight:600;font-size:15px;line-height:1.35;transition:background .2s,border-color .2s}
+.quiz-opt:hover,.quiz-opt:focus-visible{background:rgba(232,121,249,.18);border-color:#e879f9}
+.fq-btn{min-height:44px;padding:0 20px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-weight:700;color:#fff}
+.fq-btn:hover{background:rgba(255,255,255,.2)}
+#map-pop{width:min(330px,calc(100% - 16px))}
+#map-pop.sheet{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto}
+@media (prefers-reduced-motion:reduce){.animate-bounce,.animate-pulse,.route.on,.stop.today .pulse,.twinkle,.pp-slot.got{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="selection:bg-pink-500 selection:text-white">
+
+<!-- Formulários pro Netlify Forms (invisíveis; só funcionam com o site hospedado no Netlify) -->
+<form name="entrada" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="nome"><input name="sobrenome"><input name="whatsapp"><input name="quando"><input name="pagina"><input name="perfil">
+</form>
+<form name="confirmacao" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="nome"><input name="whatsapp"><input name="perfil"><input name="genero"><input name="dias"><textarea name="listas"></textarea><textarea name="recado"></textarea><textarea name="mensagem"></textarea>
+</form>
+
+<!-- TOPO -->
+<div id="topbar" class="hidden sticky top-0 z-30 bg-[#0c0517]/85 backdrop-blur border-b border-white/10">
+  <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+    <a href="#inicio" class="display font-black text-sm sm:text-base text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-fuchsia-300 to-pink-300 whitespace-nowrap">B-DAY SEASON: ISA BEA</a>
+    <span id="hello" class="text-sm text-gray-300 truncate"></span>
+  </div>
+</div>
+
+<!-- ENTRADA -->
+<div id="gate" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form id="gate-form" class="w-full max-w-md rounded-3xl p-6 bg-gradient-to-br from-[#2a0f4d] to-[#140829] border border-fuchsia-400/40 shadow-2xl space-y-4" novalidate>
+    <div class="space-y-1">
+      <div class="text-3xl" aria-hidden="true">😈</div>
+      <h2 id="gate-title" class="text-2xl font-black text-white">Antes de entrar na perdição…</h2>
+      <p class="text-sm text-gray-300">Me conta quem é você 💜</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <label class="block"><span class="block text-sm text-gray-300 mb-1.5">Nome&nbsp;*</span><input type="text" id="first-name" autocomplete="given-name" placeholder="Beatriz" class="field"></label>
+      <label class="block"><span class="block text-sm text-gray-300 mb-1.5">Sobrenome&nbsp;*</span><input type="text" id="last-name" autocomplete="family-name" placeholder="Souza" class="field"></label>
+    </div>
+    <label class="block"><span class="block text-sm text-gray-300 mb-1.5">WhatsApp com DDD&nbsp;*</span><input type="tel" id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999" class="field"></label>
+    <p id="gate-err" class="hidden text-sm text-red-300 font-semibold">Faltou coisa, cara! Preenche tudo 🙏</p>
+    <button class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black">Entrar ✨</button>
+    <button type="button" id="gate-back" class="w-full text-sm text-gray-400 underline">Voltar pro início</button>
+  </form>
+  <div id="quiz-panel" class="hidden w-full max-w-md rounded-3xl p-6 bg-gradient-to-br from-[#2a0f4d] to-[#140829] border border-fuchsia-400/40 shadow-2xl space-y-4">
+    <div class="space-y-1"><div class="text-3xl" aria-hidden="true">🔮</div>
+      <h2 class="text-2xl font-black text-white">Qual é o seu tipo de rolê?</h2>
+      <p class="text-sm text-gray-300">Responde com sinceridade, que eu te mostro o dia ideal pra você 💜</p></div>
+    <div class="space-y-2">
+            <button type="button" class="quiz-opt" data-role="dia-quinta">💜 Faço questão de estar com você no dia do seu aniversário</button>
+      <button type="button" class="quiz-opt" data-role="dia-sexta">🍻 Quero beber, ficar louco(a) e me divertir MUITO</button>
+      <button type="button" class="quiz-opt" data-role="dia-sabado">🌙 Quero balada na Lagoa, drink na mão e gente bonita</button>
+      <button type="button" class="quiz-opt" data-role="dia-domingo">🥁 Sou mais tranquilo(a): samba raiz, de rua, vibe boa</button>
+    </div>
+    <button type="button" id="quiz-skip" class="w-full text-sm text-gray-400 underline">Pular e ver tudo</button>
+  </div>
+  <div id="quiz-result" class="hidden w-full max-w-md rounded-3xl p-6 bg-gradient-to-br from-[#3b0f6b] to-[#1a0a33] border border-fuchsia-400/50 shadow-2xl space-y-4 text-center">
+    <div class="text-sm text-fuchsia-200 font-semibold">Seu rolê ideal é…</div>
+    <div id="qr-perfil" class="text-sm text-white/80"></div>
+    <h2 id="qr-title" class="text-3xl font-black text-white leading-tight"></h2>
+    <div id="qr-date" class="text-fuchsia-200 font-semibold"></div>
+    <p class="text-sm text-gray-300">Mas ó: pode (e deve) colar em mais de um, todo dia vai ser TOP 😏</p>
+    <div class="grid gap-2">
+      <button type="button" id="qr-mine" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black">Ver meu rolê ✨</button>
+      <button type="button" id="qr-all" class="w-full py-3.5 rounded-2xl bg-white/10 border border-white/15 text-white font-semibold">Ver todas as opções</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVEGAÇÃO -->
+<nav id="tabbar" class="hidden fixed z-40 rounded-2xl bg-[#0c0517]/95 backdrop-blur border border-white/15 shadow-2xl" aria-label="Páginas">
+  <div class="flex">
+    <a href="#inicio" data-tab="inicio" class="tab"><i data-lucide="home" class="w-5 h-5"></i><span>Início</span></a>
+    <a href="#mapa" data-tab="mapa" class="tab"><i data-lucide="map" class="w-5 h-5"></i><span>Mapa</span></a>
+    <a href="#roteiro" data-tab="roteiro" class="tab"><i data-lucide="calendar-days" class="w-5 h-5"></i><span>Roteiro</span></a>
+    <a href="#confirmar" data-tab="confirmar" class="tab tab-cta"><i data-lucide="party-popper" class="w-5 h-5"></i><span>Confirmar</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="isa-bg" data-page="inicio" aria-hidden="true"><div class="bg-fill"></div><div class="bg-img"></div><div class="bg-grad"></div></div>
+<header data-page="inicio" class="relative z-[1] min-h-[100svh] flex flex-col items-center text-center px-4 pb-20">
+  <div class="relative max-w-4xl mx-auto space-y-7">
+    <div class="hero-space" aria-hidden="true"></div>
+    <span class="inline-block px-4 py-1.5 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 text-sm font-semibold">B-Day Season · 03/12 a 06/12 ✨</span>
+    <h1 class="font-black tracking-tight uppercase leading-[.92]">
+      <span class="block text-[clamp(1.7rem,7vw,3.6rem)] text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 pb-1">B-Day Season:</span>
+      <span class="block text-[clamp(3.4rem,15vw,8.5rem)] text-white">Isa Bea</span>
+    </h1>
+    <p class="text-lg md:text-xl text-gray-100 max-w-2xl mx-auto leading-relaxed">Esse convite não é pra encher lugar, é pra juntar a galera. Vai ter rolê pra todo gosto, gente boa e muita história pra contar. Fecha comigo que eu te mostro como é bom viver 💜 Escolhe o seu dia, que do resto eu cuido 😉</p>
+    <p class="text-fuchsia-300 font-semibold">Avisa né: todo dia tem um possível pós 👀</p>
+    <div><button type="button" data-open-quiz class="px-6 py-3.5 rounded-2xl bg-white text-[#2a0a52] font-black shadow-xl">✨ Descobrir meu rolê ideal</button></div>
+    <p class="text-sm text-white/90 font-semibold px-2"><span class="inline-block px-4 py-1.5 rounded-2xl bg-fuchsia-500/20 border border-fuchsia-400/40">⏰ Confirma até 18h de qua 02/12 pra garantir seu nome na lista 💜</span></p>
+
+    <div id="countdown" class="flex justify-center gap-2 sm:gap-4" aria-live="polite">
+      <div class="glass-card rounded-2xl px-3 sm:px-5 py-3 min-w-[70px]"><div class="cd-num display text-3xl sm:text-5xl font-black text-white" data-cd="d">--</div><div class="text-xs text-purple-300 mt-1">dias</div></div>
+      <div class="glass-card rounded-2xl px-3 sm:px-5 py-3 min-w-[70px]"><div class="cd-num display text-3xl sm:text-5xl font-black text-white" data-cd="h">--</div><div class="text-xs text-purple-300 mt-1">horas</div></div>
+      <div class="glass-card rounded-2xl px-3 sm:px-5 py-3 min-w-[70px]"><div class="cd-num display text-3xl sm:text-5xl font-black text-white" data-cd="m">--</div><div class="text-xs text-purple-300 mt-1">min</div></div>
+      <div class="glass-card rounded-2xl px-3 sm:px-5 py-3 min-w-[70px]"><div class="cd-num display text-3xl sm:text-5xl font-black text-white" data-cd="s">--</div><div class="text-xs text-purple-300 mt-1">seg</div></div>
+    </div>
+    <p id="countdown-label" class="text-sm text-gray-400">até a próxima parada</p>
+
+    <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <a href="#confirmar" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold shadow-xl shadow-purple-900/40 hover:opacity-95">Bora, confirmar presença 🚀</a>
+      <a href="#mapa" class="px-7 py-4 rounded-2xl bg-white/10 border border-white/15 text-white font-semibold hover:bg-white/15">Mapa da perdição 🗺️</a>
+    </div>
+    <div class="grid grid-cols-3 gap-2 max-w-md mx-auto pt-2">
+      <a href="#roteiro" class="glass-card rounded-2xl py-3 text-sm font-semibold text-white hover:bg-white/10">📅 Roteiro</a>
+      <a href="#confirmar" class="glass-card rounded-2xl py-3 text-sm font-semibold text-white hover:bg-white/10">🎉 Confirmar</a>
+      <a href="#mapa" class="glass-card rounded-2xl py-3 text-sm font-semibold text-white hover:bg-white/10">🗺️ Mapa</a>
+    </div>
+    <div class="pt-6">
+    <div class="relative mx-auto w-[280px] sm:w-[360px] h-[255px] sm:h-[300px]">
+      <figure class="polaroid w-[135px] sm:w-[165px]" style="position:absolute;left:8px;top:0;z-index:1;transform:rotate(-6deg)"><span class="tape"></span><img src="hero-crop.jpg" alt="Isa Bea posando na luz roxa"><figcaption>versão 2026 ✨</figcaption></figure>
+      <figure class="polaroid wide hero-b w-[150px] sm:w-[185px]" style="position:absolute;right:0;z-index:2;transform:rotate(6deg)"><img src="selfie.jpg" alt="Isa Bea sorrindo com maquiagem roxa"><figcaption>a aniversariante</figcaption></figure>
+      <svg style="z-index:3" class="absolute -left-3 -top-1 w-14 h-14 sticker" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0 -24L7 -8L24 -7L11 4L15 22L0 12L-15 22L-11 4L-24 -7L-7 -8Z" fill="#c084fc" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+      <svg style="z-index:3" class="absolute right-1 -bottom-1 w-12 h-12 sticker" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0 -24L7 -8L24 -7L11 4L15 22L0 12L-15 22L-11 4L-24 -7L-7 -8Z" fill="#ec4899" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main class="px-4 max-w-5xl mx-auto space-y-16 pt-6 pb-8">
+
+  <!-- MAPA DA SEMANA -->
+  <section id="mapa" data-page="mapa" class="space-y-6">
+    <div class="text-center space-y-3">
+      <h2 class="text-3xl md:text-5xl font-black text-white">O mapa da perdição 😈</h2>
+      <p class="text-gray-400 max-w-xl mx-auto">Cada parada acende quando o dia chega ✨ Toca no selo pra ver endereço, horário e como chegar.</p>
+      <button type="button" id="preview-btn" class="nav-btn" aria-pressed="false"><i data-lucide="sparkles" class="w-4 h-4"></i><span>Ver o mapa aceso</span></button>
+    </div>
+
+    <div id="map-wrap" class="relative rounded-3xl overflow-hidden border border-purple-500/30 shadow-2xl shadow-purple-950/60">
+      <div id="map-scroll" class="overflow-x-auto">
+      <svg id="rio-map" viewBox="0 0 1000 700" class="block w-full h-auto" role="img" aria-label="Mapa ilustrado do Rio com as paradas do Isa Bea Weekend">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+          <pattern id="streets" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 0H26M0 0V26" stroke="#c4a6ff" stroke-width=".6"/></pattern>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120d3a"/><stop offset="1" stop-color="#07061c"/></linearGradient>
+          <radialGradient id="lakeG" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#2a1d6e"/><stop offset="1" stop-color="#140f45"/></radialGradient>
+          <radialGradient id="cristoGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <!-- terra -->
+        <rect width="1000" height="700" fill="#170b28"/>
+        <rect width="1000" height="700" fill="url(#streets)" opacity=".07"/>
+        <!-- maciço da Tijuca -->
+        <path d="M0 0H660C640 60 600 110 560 150C520 185 470 170 430 190C390 210 350 200 300 215C250 230 200 222 150 240C100 258 50 250 0 268Z" fill="#100720"/>
+        <path d="M0 268C50 250 100 258 150 240C200 222 250 230 300 215C350 200 390 210 430 190C470 170 520 185 560 150C600 110 640 60 660 0" fill="none" stroke="#5b3aa0" stroke-opacity=".5" stroke-width="1.5"/>
+        <!-- Corcovado + Cristo -->
+        <path d="M430 340C465 305 492 258 512 236C521 227 530 230 538 244C562 285 590 315 620 340Z" fill="#1d0f33" stroke="#6d4bc4" stroke-opacity=".55" stroke-width="1.5"/>
+        <circle cx="524" cy="216" r="42" fill="url(#cristoGlow)"/>
+        <path d="M524 196V236M510 207H538" stroke="#fff4d6" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)"/>
+        <text x="524" y="262" text-anchor="middle" class="lbl" style="font-size:12px">Cristo</text>
+
+        <!-- água: oceano + baía -->
+        <path d="M0 700V592C40 590 70 560 105 572C120 580 130 588 150 588L470 588C482 576 492 570 506 578C560 590 640 565 690 525C712 508 728 505 742 510C760 488 772 470 766 440C758 410 712 402 700 372C690 342 735 318 752 282C766 252 748 222 758 190C770 160 790 140 812 128C850 108 900 92 1000 80V700Z" fill="url(#water)"/>
+        <path d="M0 592C40 590 70 560 105 572C120 580 130 588 150 588L470 588C482 576 492 570 506 578C560 590 640 565 690 525C712 508 728 505 742 510C760 488 772 470 766 440C758 410 712 402 700 372C690 342 735 318 752 282C766 252 748 222 758 190C770 160 790 140 812 128C850 108 900 92 1000 80" fill="none" stroke="#b46bff" stroke-width="2" stroke-opacity=".7" filter="url(#glow)"/>
+        <!-- Dois Irmãos e Pão de Açúcar -->
+        <path d="M40 590C55 548 70 522 86 527C96 510 112 506 122 532C130 552 136 572 142 590Z" fill="#1d0f33" stroke="#6d4bc4" stroke-opacity=".55" stroke-width="1.5"/>
+        <path d="M772 525C780 478 800 455 813 457C828 460 838 495 845 528Z" fill="#1d0f33" stroke="#6d4bc4" stroke-opacity=".6" stroke-width="1.5"/>
+        <path d="M745 528C750 510 760 500 770 505L774 528Z" fill="#1d0f33" stroke="#6d4bc4" stroke-opacity=".5"/>
+        <path d="M770 506L812 458" stroke="#ffd166" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 3"/>
+
+        <!-- Lagoa -->
+        <path d="M318 425C312 395 340 372 378 370C420 368 470 385 482 420C492 455 460 478 420 482C380 486 345 470 330 455C322 448 320 438 318 425Z" fill="url(#lakeG)" stroke="#b46bff" stroke-opacity=".7" stroke-width="2" filter="url(#glow)"/>
+        <text x="378" y="412" text-anchor="middle" class="lbl">Lagoa</text>
+
+        <!-- detalhes ilustrados -->
+        <g id="calcadao"></g>
+        <!-- árvore de Natal da Lagoa -->
+        <g transform="translate(440 452)">
+          <path d="M0 -34L16 6H-16Z" fill="#0f3d2e" stroke="#4ade80" stroke-width="1.5" filter="url(#glow)"/>
+          <path d="M0 -42L2.5 -36.5L8 -36L4 -32L5 -26.5L0 -29.5L-5 -26.5L-4 -32L-8 -36L-2.5 -36.5Z" fill="#ffd166" filter="url(#glow)"/>
+          <g><circle class="twinkle" cx="-6" cy="-8" r="2" fill="#ff3ea5"/><circle class="twinkle" cx="5" cy="-16" r="2" fill="#3ee0ff"/><circle class="twinkle" cx="8" cy="0" r="2" fill="#ffd166"/><circle class="twinkle" cx="-9" cy="2" r="2" fill="#b46bff"/><circle class="twinkle" cx="1" cy="-4" r="2" fill="#fff"/></g>
+          <path d="M-14 12C-6 9 6 9 14 12" stroke="#ffd166" stroke-opacity=".5" fill="none"/>
+        </g>
+        <!-- Jockey -->
+        <ellipse cx="262" cy="478" rx="24" ry="12" fill="none" stroke="#7c5cc4" stroke-opacity=".55" stroke-width="2"/>
+        <text x="262" y="500" text-anchor="middle" class="lbl" style="font-size:10px">Jockey</text>
+        <!-- Planetário -->
+        <g transform="translate(196 398)"><path d="M-11 4A11 11 0 0 1 11 4Z" fill="#2a1650" stroke="#c4b5fd" stroke-width="1.3"/><path d="M-14 4H14" stroke="#c4b5fd" stroke-width="1.3"/><circle cx="0" cy="-12" r="1.4" fill="#fff" class="twinkle"/></g>
+        <!-- coqueiros da orla -->
+        <g fill="none" stroke="#4ade80" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round">
+          <g transform="translate(300 586)"><path d="M0 0Q2 -12 0 -22M0 -22Q-8 -26 -13 -20M0 -22Q8 -27 13 -20M0 -22Q-3 -30 -10 -31M0 -22Q4 -30 10 -31"/></g>
+          <g transform="translate(372 586)"><path d="M0 0Q-2 -12 0 -22M0 -22Q-8 -26 -13 -20M0 -22Q8 -27 13 -20M0 -22Q-3 -30 -10 -31M0 -22Q4 -30 10 -31"/></g>
+          <g transform="translate(455 586)"><path d="M0 0Q2 -12 0 -22M0 -22Q-8 -26 -13 -20M0 -22Q8 -27 13 -20M0 -22Q-3 -30 -10 -31M0 -22Q4 -30 10 -31"/></g>
+        </g>
+        <!-- Arpoador -->
+        <text x="492" y="604" text-anchor="middle" class="lbl" style="font-size:10px">Arpoador</text>
+        <!-- Arcos da Lapa -->
+        <g transform="translate(628 292)" fill="none" stroke="#c4b5fd" stroke-opacity=".8" stroke-width="1.5">
+          <path d="M-30 0V-14H30V0"/><path d="M-24 0V-7A4 4 0 0 1 -16 -7V0M-10 0V-7A4 4 0 0 1 -2 -7V0M4 0V-7A4 4 0 0 1 12 -7V0M18 0V-7A4 4 0 0 1 26 -7V0"/>
+        </g>
+        <text x="628" y="312" text-anchor="middle" class="lbl" style="font-size:10px">Lapa</text>
+        <!-- Museu do Amanhã -->
+        <g transform="translate(790 178)"><path d="M-22 0L-8 -6L0 -14L8 -6L22 0Z" fill="#1d0f33" stroke="#3ee0ff" stroke-opacity=".7" stroke-width="1.3"/><path d="M-22 0L-30 -8M22 0L30 -8" stroke="#3ee0ff" stroke-opacity=".7" stroke-width="1.3"/></g>
+        <text x="790" y="196" text-anchor="middle" class="lbl" style="font-size:10px">Praça Mauá</text>
+        <!-- barquinhos e ondas -->
+        <g fill="none" stroke="#c4b5fd" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round">
+          <path d="M60 625q8 -6 16 0t16 0M420 640q8 -6 16 0t16 0M700 600q8 -6 16 0t16 0M880 470q8 -6 16 0t16 0M930 260q8 -6 16 0t16 0"/>
+          <g transform="translate(905 395)"><path d="M-14 0H14L9 7H-9Z"/><path d="M0 0V-22L12 -2Z" fill="#c4b5fd" fill-opacity=".25"/></g>
+          <g transform="translate(690 640)"><path d="M-14 0H14L9 7H-9Z"/><path d="M0 0V-22L12 -2Z" fill="#c4b5fd" fill-opacity=".25"/></g>
+        </g>
+        <!-- adesivos decorativos -->
+        <g class="sticker" transform="translate(608 62)">
+          <circle r="30" fill="#fff"/><circle r="26" fill="#9ca3af"/>
+          <g stroke="#e5e7eb" stroke-width="1"><path d="M-26 0H26M0 -26V26M-22 -13H22M-22 13H22M-13 -22V22M13 -22V22"/></g>
+          <circle r="26" fill="url(#cristoGlow)"/><path d="M-12 -14L-6 -14L-9 -8Z" fill="#fff"/><path d="M0 -30V-40" stroke="#fff" stroke-width="2"/>
+        </g>
+        <g class="sticker" transform="translate(690 48) rotate(14)"><path d="M0 -26L7 -9L25 -8L11 4L16 22L0 12L-16 22L-11 4L-25 -8L-7 -9Z" fill="#dc2626" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>
+        <g class="sticker" transform="translate(320 52) rotate(-12)"><path d="M0 -20L5 -7L19 -6L8 3L12 17L0 9L-12 17L-8 3L-19 -6L-5 -7Z" fill="#b46bff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+        <g class="sticker" transform="translate(70 660) rotate(-8)">
+          <circle r="27" fill="#fff"/><circle r="23" fill="#111"/><circle r="17" fill="none" stroke="#333"/><circle r="12" fill="none" stroke="#333"/><circle r="7" fill="#ff3ea5"/><circle r="1.6" fill="#111"/>
+        </g>
+        <g class="sticker" transform="translate(205 662) rotate(10)">
+          <path d="M-17 -18H17L2 -1V14H9V18H-9V14H-2V-1Z" fill="#ff3ea5" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="9" cy="-18" r="4" fill="#4ade80" stroke="#fff" stroke-width="2"/>
+        </g>
+        <g fill="#fff" class="twinkle"><path d="M960 40l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+        <g fill="#ffd166" class="twinkle"><path d="M560 120l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+        <g fill="#ff3ea5" class="twinkle"><path d="M110 200l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+        <g fill="#3ee0ff" class="twinkle"><path d="M980 560l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+
+        <!-- bairros -->
+        <text x="175" y="578" text-anchor="middle" class="lbl">Leblon</text>
+        <text x="420" y="578" text-anchor="middle" class="lbl">Ipanema</text>
+        <text x="600" y="530" text-anchor="middle" class="lbl" transform="rotate(-22 600 530)">Copacabana</text>
+        <text x="650" y="420" text-anchor="middle" class="lbl">Botafogo</text>
+        <text x="150" y="450" text-anchor="middle" class="lbl">Gávea</text>
+        <text x="680" y="225" text-anchor="middle" class="lbl">Centro</text>
+        <text x="722" y="128" text-anchor="end" class="lbl">Gamboa</text>
+        <text x="900" y="300" text-anchor="middle" class="lbl" style="font-style:italic">Baía de</text>
+        <text x="900" y="318" text-anchor="middle" class="lbl" style="font-style:italic">Guanabara</text>
+        <text x="560" y="660" text-anchor="middle" class="lbl" style="font-style:italic">Oceano Atlântico</text>
+        <text x="805" y="545" text-anchor="middle" class="lbl" style="font-size:11px">Pão de Açúcar</text>
+
+        <!-- fotos-figurinha no mapa -->
+        <defs><clipPath id="cp-a"><circle r="34"/></clipPath><clipPath id="cp-b"><circle r="36"/></clipPath><clipPath id="cp-c"><circle r="30"/></clipPath></defs>
+        <g class="sticker" transform="translate(430 66) rotate(10)"><path d="M0 -16L4 -5L15 -4L6 3L9 14L0 8L-9 14L-6 3L-15 -4L-4 -5Z" fill="#3ee0ff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+        <!-- chopp -->
+        <g class="sticker" transform="translate(62 362) rotate(-8)">
+          <path d="M-18 -22H14V26H-18Z" fill="#fbbf24" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M14 -12H22Q28 -12 28 -4V8Q28 16 22 16H14" fill="none" stroke="#fff" stroke-width="5"/>
+          <path d="M-22 -22Q-22 -34 -10 -32Q-4 -40 4 -33Q16 -36 17 -24Q18 -18 12 -18H-18Q-22 -18 -22 -22Z" fill="#fff"/>
+          <path d="M-10 -8V18M-2 -8V18M6 -8V18" stroke="#f59e0b" stroke-width="2"/>
+        </g>
+        <!-- aperol -->
+        <g class="sticker" transform="translate(800 300) rotate(9)">
+          <path d="M-20 -26H20Q22 4 0 10Q-22 4 -20 -26Z" fill="#fb923c" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M0 10V28M-12 30H12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="14" cy="-24" r="8" fill="#f97316" stroke="#fff" stroke-width="3"/><path d="M14 -30V-18M8 -24H20" stroke="#fde68a" stroke-width="1.5"/>
+          <path d="M-10 -32L-4 -14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- coração roxo -->
+        <g class="sticker" transform="translate(960 150) rotate(12)">
+          <path d="M0 22C-30 2 -28 -22 -12 -24C-5 -25 -1 -20 0 -16C1 -20 5 -25 12 -24C28 -22 30 2 0 22Z" fill="#a855f7" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M-14 -14Q-18 -6 -12 0" stroke="#e9d5ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- estrelinhas -->
+        <g class="sticker" transform="translate(560 250) rotate(-10)"><path d="M0 -18L4 -6L17 -5L7 3L10 16L0 9L-10 16L-7 3L-17 -5L-4 -6Z" fill="#ffd166" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+        <g class="sticker" transform="translate(120 520) rotate(8)"><path d="M0 -16L4 -5L15 -4L6 3L9 14L0 8L-9 14L-6 3L-15 -4L-4 -5Z" fill="#ff3ea5" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+        <g fill="#e879f9" class="twinkle"><path d="M520 60l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+        <g fill="#fff" class="twinkle"><path d="M40 470l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+
+        <!-- cartela do pôster -->
+        <text x="34" y="62" fill="#fff" style="font-family:Unbounded,sans-serif;font-weight:900;font-size:34px;letter-spacing:-.5px">ISA BEA</text>
+        <text x="34" y="102" fill="#e879f9" filter="url(#glow)" style="font-family:Unbounded,sans-serif;font-weight:900;font-size:34px">WEEKEND</text>
+        <text x="36" y="130" fill="#c4b5fd" style="font-family:'Special Elite',monospace;font-size:13px;letter-spacing:2px">Mapa oficial · Rio · 03.12 a 06.12 · #IsaBeaWknd24</text>
+        <g transform="translate(950 640)" opacity=".6"><circle r="20" fill="none" stroke="#c4b5fd"/><path d="M0-14L5 4H-5Z" fill="#ff3ea5"/><text y="-24" text-anchor="middle" fill="#c4b5fd" style="font-size:11px;font-weight:700">N</text></g>
+
+        <g id="routes"></g>
+        <g id="stops"></g>
+      </svg>
+      </div>
+      <div id="drag-hint" class="sm:hidden absolute top-3 right-3 text-xs font-semibold px-3 py-1.5 rounded-full bg-black/60 text-white pointer-events-none">arrasta pro lado →</div>
+      <div id="map-pop" class="hidden absolute z-20 rounded-2xl p-4 bg-[#140a22]/95 backdrop-blur border border-white/15 shadow-2xl" role="dialog" aria-live="polite"></div>
+    </div>
+
+    <ol id="tour-dates" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2" aria-label="Datas da turnê"></ol>
+  </section>
+
+  <div data-page="roteiro" class="text-center space-y-3">
+    <h2 class="text-3xl md:text-5xl font-black text-white">Escolhe o seu rolê</h2>
+    <p class="text-gray-400 max-w-md mx-auto">Cada dia tem uma vibe, e todas TOP. Acha a sua (e todo dia tem um possível pós 👀)</p>
+    <div id="my-role" class="hidden"></div>
+    <button type="button" data-open-quiz class="nav-btn">✨ Descobrir meu rolê ideal</button>
+  </div>
+
+  <!-- ROTEIRO POR PERFIL -->
+  <section id="dia-quinta" data-page="roteiro" data-role="dia-quinta" class="role-card theme-thursday p-6 md:p-12 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
+    <div class="role-star hidden relative z-20 w-fit mb-4 px-3 py-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white text-xs font-black shadow-lg">⭐ seu rolê ideal</div>
+    <div class="grid md:grid-cols-2 gap-10 items-center relative z-10">
+      <div class="space-y-5 ">
+        <div class="perfil text-purple-300">💜 Pra quem me ama de verdade</div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold bg-purple-500/20 border border-purple-500/30 text-purple-200"><i data-lucide="cake" class="w-4 h-4"></i> Quinta, 03/12 · o dia do meu aniversário</div>
+        <h3 class="text-3xl md:text-5xl font-black text-white leading-none">Isa Bea Bday Oficial</h3>
+        <p class="text-white/80 leading-relaxed">Se você gosta de mim e faz questão de estar comigo no dia certinho, é aqui 🥹 É o dia que mais importa pra mim, e quero você lá ✨ Quem vai cantar parabéns no dia comigo? Bora?</p>
+        <ol class="space-y-2"><li class="flex gap-4 items-baseline"><span class="display text-lg font-black text-purple-300 w-28 shrink-0 whitespace-nowrap">20h30</span><span class="text-white/90">Labuta · Leblon</span></li><li class="flex gap-4 items-baseline"><span class="display text-lg font-black text-purple-300 w-28 shrink-0 whitespace-nowrap">Depois</span><span class="text-white/90">Pós secreto 🔒</span></li></ol><div class="glass-card p-4 rounded-2xl border-accent border-l-4 space-y-3"><span class="text-sm text-gray-400">Onde · a partir das 20h30</span><div data-places="labuta" class="space-y-4"></div></div><div class="flex flex-wrap items-start gap-x-8 gap-y-4">
+          <div><div class="text-sm text-gray-400 mb-2">Dress code</div><div class="flex flex-wrap items-center gap-2"><span class="px-3 py-1.5 rounded-lg font-semibold text-sm bg-black/40 border border-white/20 text-white">Disco: prata, brilho e preto</span></div><p class="mt-2 text-sm font-semibold text-amber-200">✋ Só não vem de dourado, essa cor é minha 😉</p></div>
+          <div><div class="text-sm text-gray-400 mb-2">Pós?</div><span class="pos-chip">Secreto 🔒</span><p class="text-xs text-white/70 mt-2 max-w-[260px]">Tem pós, sim, mas só quem colar vai saber 🤫 E já aviso: vai ter combo 🍾😉</p></div>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[340px] h-[400px] ">
+        <figure class="polaroid" style="position:absolute;left:0;top:20px;width:54%;transform:rotate(-6deg)"><span class=tape></span><img src="agora-1.jpg" alt="Foto da Isa Bea: pronta pro parabéns 🎂" loading="lazy"><figcaption>pronta pro parabéns 🎂</figcaption></figure><figure class="polaroid" style="position:absolute;right:0;top:150px;width:52%;transform:rotate(5deg);z-index:2"><img src="roxo-quad.jpg" alt="Foto da Isa Bea: a aniversariante ✨" loading="lazy" style="aspect-ratio:1/1;object-fit:cover"><figcaption>a aniversariante ✨</figcaption></figure><svg class="sticker" style="position:absolute;right:40px;top:60px;width:54px;height:54px;z-index:5" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0 -24L7 -8L24 -7L11 4L15 22L0 12L-15 22L-11 4L-24 -7L-7 -8Z" fill="#ec4899" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+  <section id="dia-sexta" data-page="roteiro" data-role="dia-sexta" class="role-card theme-friday p-6 md:p-12 rounded-3xl border-2 border-emerald-400/50 shadow-xl relative overflow-hidden">
+    <div class="role-star hidden relative z-20 w-fit mb-4 px-3 py-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white text-xs font-black shadow-lg">⭐ seu rolê ideal</div>
+    <div class="grid md:grid-cols-2 gap-10 items-center relative z-10">
+      <div class="space-y-5 md:order-2">
+        <div class="perfil text-emerald-300">🍻 Pra quem quer beber, ficar louco e se divertir MUITO</div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold bg-emerald-500/20 border border-emerald-500/30 text-emerald-200"><i data-lucide="crown" class="w-4 h-4"></i> Sexta, 04/12 · main day</div>
+        <h3 class="text-3xl md:text-5xl font-black text-white leading-none">Main Day: Villa Gávea</h3>
+        <p class="text-white/80 leading-relaxed">O dia que eu quero TODO MUNDO junto 💜 Geral junto e misturado no camarote, curtindo um sambinha e bebida gelada comigo. Eu ouvi combos? 🤭🍾</p>
+        <ol class="space-y-2"><li class="flex gap-4 items-baseline"><span class="display text-lg font-black text-emerald-300 w-28 shrink-0 whitespace-nowrap">22h</span><span class="text-white/90">Villa Gávea (Gávea Samba Clube)</span></li></ol><div class="glass-card p-4 rounded-2xl border-accent border-l-4 space-y-3"><span class="text-sm text-gray-400">Onde · a partir das 22h</span><div data-places="villa" class="space-y-4"></div></div><div class="flex flex-wrap items-start gap-x-8 gap-y-4">
+          <div><div class="text-sm text-gray-400 mb-2">Dress code</div><div class="flex flex-wrap items-center gap-2"><span class="px-3 py-1.5 rounded-lg font-semibold text-sm bg-emerald-950/60 border border-emerald-500/40 text-emerald-200">Verde</span><span class="px-3 py-1.5 rounded-lg font-semibold text-sm bg-white/10 border border-white/25 text-white">Branco</span><span class="px-3 py-1.5 rounded-lg font-semibold text-sm bg-black/60 border border-white/20 text-white">Preto</span><span class="text-gray-400 text-sm">vibe samba clube</span></div><p class="mt-2 text-sm font-semibold text-red-300">✋ Só não vem de vermelho, essa cor é minha 😉</p></div>
+          <div><div class="text-sm text-gray-400 mb-2">Pós?</div><span class="pos-chip">Pós? Será? 👀</span><p class="text-xs text-white/70 mt-2 max-w-[260px]">Ainda não sei… vou saber na hora 🤭</p></div>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[340px] h-[420px] md:order-1">
+        <figure class="polaroid wide" style="position:absolute;left:0;top:0;width:70%;transform:rotate(-4deg)"><span class=tape></span><img src="selfie.jpg" alt="Foto da Isa Bea: main day energy ✨" loading="lazy"><figcaption>main day energy ✨</figcaption></figure><figure class="polaroid" style="position:absolute;right:0;top:130px;width:46%;transform:rotate(6deg);z-index:2"><img src="drinks.jpg" alt="Foto da Isa Bea: hidratação em dia 🍹" loading="lazy"><figcaption style="font-size:clamp(13px,3.5vw,18px);padding:0 3px">hidratação em dia 🍹</figcaption></figure><figure class="polaroid wide" style="position:absolute;left:4px;top:230px;width:50%;transform:rotate(-7deg);z-index:3"><img src="segredo.jpg" alt="Foto da Isa Bea: eu ouvi combos? 🤭" loading="lazy"><figcaption>eu ouvi combos? 🤭</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="dia-sabado" data-page="roteiro" data-role="dia-sabado" class="role-card theme-saturday p-6 md:p-12 rounded-3xl border border-white/30 shadow-xl relative overflow-hidden">
+    <div class="role-star hidden relative z-20 w-fit mb-4 px-3 py-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white text-xs font-black shadow-lg">⭐ seu rolê ideal</div>
+    <div class="grid md:grid-cols-2 gap-10 items-center relative z-10">
+      <div class="space-y-5 ">
+        <div class="perfil text-fuchsia-200">🌙 Pros baladeiros</div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold bg-white/15 border border-white/30 text-white"><i data-lucide="moon" class="w-4 h-4"></i> Sábado, 05/12</div>
+        <h3 class="text-3xl md:text-5xl font-black text-white leading-none">Família + Caza Lagoa</h3>
+        <p class="text-white/80 leading-relaxed">De dia é só a família 💜 À noite a comemoração continua no Caza, com a Lagoa de cenário e drink na mão. Bora? 🌙</p>
+        <ol class="space-y-2"><li class="flex gap-4 items-baseline"><span class="display text-lg font-black text-fuchsia-200 w-28 shrink-0 whitespace-nowrap">De dia</span><span class="text-white/90">Em família 👨‍👩‍👧</span></li><li class="flex gap-4 items-baseline"><span class="display text-lg font-black text-fuchsia-200 w-28 shrink-0 whitespace-nowrap">À noite</span><span class="text-white/90">Caza Lagoa</span></li></ol>
+        <div class="glass-card p-4 rounded-2xl border border-fuchsia-400/40 space-y-3" data-places="caza"></div>
+        <div class="flex flex-wrap gap-6">
+          <div><div class="text-sm text-gray-400 mb-2">Pós?</div><span class="pos-chip">Quem sabe… 👀</span></div>
+        </div></div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[340px] h-[400px] ">
+        <figure class="polaroid" style="position:absolute;left:0;top:10px;width:54%;transform:rotate(-6deg)"><span class=tape></span><img src="beijo.jpg" alt="Foto da Isa Bea: beijo pra família 😘" loading="lazy"><figcaption>beijo pra família 😘</figcaption></figure><figure class="polaroid" style="position:absolute;right:0;top:110px;width:50%;transform:rotate(6deg);z-index:2"><img src="latinha.jpg" alt="Foto da Isa Bea: e à noite… 🍺" loading="lazy"><figcaption>e à noite… 🍺</figcaption></figure><svg class="sticker" style="position:absolute;left:40%;top:-10px;width:54px;height:54px;z-index:5" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0 -24L7 -8L24 -7L11 4L15 22L0 12L-15 22L-11 4L-24 -7L-7 -8Z" fill="#f5f3ff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+  <section id="dia-domingo" data-page="roteiro" data-role="dia-domingo" class="role-card theme-sunday p-6 md:p-12 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
+    <div class="role-star hidden relative z-20 w-fit mb-4 px-3 py-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white text-xs font-black shadow-lg">⭐ seu rolê ideal</div>
+    <div class="grid md:grid-cols-2 gap-10 items-center relative z-10">
+      <div class="space-y-5 md:order-2">
+        <div class="perfil text-cyan-300">🥁 Pros tranquilos</div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold bg-cyan-500/20 border border-cyan-500/30 text-cyan-200"><i data-lucide="sun" class="w-4 h-4"></i> Domingo, 06/12 · a partir das 19h</div>
+        <h3 class="text-3xl md:text-5xl font-black text-white leading-none">Sobreviventes & Inimigos do Fim</h3>
+        <p class="text-white/80 leading-relaxed">Curte samba raiz, samba de rua, coisa mais acessível e vibe TOP? Bora pra Viela comigo 💜</p>
+        <ol class="space-y-2"><li class="flex gap-4 items-baseline"><span class="display text-lg font-black text-cyan-300 w-28 shrink-0 whitespace-nowrap">19h</span><span class="text-white/90">Pagode da Viela</span></li></ol><div class="p-4 rounded-2xl bg-amber-400/15 border-2 border-amber-300/60 flex gap-3 items-start"><span class="text-2xl leading-none">🎟️</span><div><div class="font-black text-amber-100">Entrada paga na porta</div><div class="text-sm text-amber-50/90">R$10 até 20h · R$15 depois. Chega cedo que lota!</div></div></div><div class="glass-card p-4 rounded-2xl border-accent border-l-4 space-y-3"><span class="text-sm text-gray-400">Onde · a partir das 19h</span><div data-places="viela" class="space-y-4"></div></div><div class="flex flex-wrap items-start gap-x-8 gap-y-4">
+          <div><div class="text-sm text-gray-400 mb-2">Dress code</div><div class="flex flex-wrap items-center gap-2"><span class="px-3 py-1.5 rounded-lg font-semibold text-sm bg-gradient-to-r from-pink-600/50 via-amber-500/40 to-cyan-500/40 border border-white/30 text-white">Estampado</span><span class="px-3 py-1.5 rounded-lg font-semibold text-sm bg-fuchsia-950/60 border border-fuchsia-400/50 text-fuchsia-100">Colorido</span><span class="text-gray-400 text-sm">vibe samba de rua 🌺</span></div><p class="mt-2 text-sm font-semibold text-white">✋ Só não vem de branco, essa cor é minha 😉</p></div>
+          <div><div class="text-sm text-gray-400 mb-2">Pós?</div><span class="pos-chip">Inimiga do fim… mas até eu preciso dormir 😴</span><p class="text-xs text-white/70 mt-2 max-w-[260px]">Segunda tem prova e o corpo pede arrego 😭</p></div>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[340px] h-[420px] md:order-1">
+        <figure class="polaroid" style="position:absolute;left:0;top:0;width:54%;transform:rotate(-6deg)"><span class=tape></span><img src="oculos.jpg" alt="Foto da Isa Bea: bonde da Viela 😎" loading="lazy"><figcaption>bonde da Viela 😎</figcaption></figure><figure class="polaroid" style="position:absolute;right:0;top:96px;width:50%;transform:rotate(7deg);z-index:2"><img src="careta.jpg" alt="Foto da Isa Bea: segunda de manhã 😭" loading="lazy"><figcaption style="font-size:clamp(13px,3.5vw,18px);padding:0 3px">segunda de manhã 😭</figcaption></figure><svg class="sticker" style="position:absolute;right:8px;top:30px;width:54px;height:54px;z-index:5" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0 -24L7 -8L24 -7L11 4L15 22L0 12L-15 22L-11 4L-24 -7L-7 -8Z" fill="#ec4899" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSAPORTE -->
+  <section id="passaporte" data-page="selos" class="rounded-3xl p-6 md:p-10 border border-purple-500/30 bg-gradient-to-br from-[#1a0b2e] via-[#120822] to-[#0b0614] relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-72 h-72 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative z-10 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-sm text-purple-300 font-semibold">Coleção oficial</span>
+          <h2 class="text-3xl md:text-5xl font-black text-white">Seu passaporte</h2>
+          <p class="text-gray-300 max-w-xl">Toda noite tem adesivo ✨ Escaneia o QR ou digita o código aqui pra carimbar o selo. Cola na capinha e posta com #IsaBeaWknd24 📸</p>
+        </div>
+        <div class="text-right"><div id="pp-count" class="display text-4xl font-black text-white">0/3</div><div class="text-xs text-gray-400">noites carimbadas</div></div>
+      </div>
+      <div id="passport" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      <div id="pp-legend" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 to-pink-500/20 border border-amber-400/40 text-amber-100 font-semibold text-center">👑 Passaporte completo, mano. Você é lenda da B-Day Season!</div>
+      <form id="code-form" class="flex gap-2 max-w-md" novalidate>
+        <input id="code-input" class="field uppercase" placeholder="Código do adesivo" autocomplete="off" autocapitalize="characters" aria-label="Código do adesivo">
+        <button class="px-5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold whitespace-nowrap hover:opacity-95">Carimbar</button>
+      </form>
+      <p id="code-msg" class="text-sm min-h-[1.25rem]" aria-live="polite"></p>
+      <p class="text-xs text-gray-500">Os selos ficam salvos neste celular. Trocou de aparelho ou limpou o navegador? Só digitar os códigos de novo. E cada código só funciona a partir do dia da festa, nada de spoiler 😏</p>
+    </div>
+  </section>
+
+  <!-- LISTA & MORAL -->
+  <section data-page="roteiro confirmar" class="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto w-full">
+    <div class="glass-card rounded-3xl p-7 space-y-3">
+      <div class="w-11 h-11 rounded-xl bg-purple-500/20 flex items-center justify-center"><i data-lucide="ticket" class="w-6 h-6 text-purple-300"></i></div>
+      <h3 class="text-xl font-black text-white">Lista amiga</h3>
+      <p class="text-gray-300 leading-relaxed">Confirmou até <b class="text-white">18h de quarta, 02/12</b>? Seu nome tá na lista ✨ Qualquer coisa, me chama no WhatsApp 💜</p>
+    </div>
+    <div class="glass-card rounded-3xl p-7 space-y-3">
+      <div class="w-11 h-11 rounded-xl bg-amber-500/20 flex items-center justify-center"><i data-lucide="martini" class="w-6 h-6 text-amber-300"></i></div>
+      <h3 class="text-xl font-black text-white">Quem cola, é bem tratado 🥂</h3>
+      <p class="text-gray-300 leading-relaxed">Não vou dar spoiler, mas vai ser TOP, e quem cola comigo nunca fica de copo vazio 🥂🔥</p>
+    </div>
+  </section>
+</main>
+
+<div id="reminder" class="hidden fixed bottom-[72px] left-3 right-3 z-40 max-w-3xl mx-auto rounded-2xl px-4 py-3 bg-[#1b0b33]/95 backdrop-blur border border-fuchsia-400/50 shadow-2xl shadow-purple-950/60 flex items-center gap-3">
+  <span class="text-2xl hidden sm:inline" aria-hidden="true">⏰</span>
+  <p id="reminder-txt" class="flex-1 text-[13px] sm:text-sm text-white font-medium leading-snug"></p>
+  <a href="#confirmar" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-bold whitespace-nowrap">Confirmar</a>
+  <button type="button" id="reminder-x" class="shrink-0 w-9 h-9 rounded-full hover:bg-white/10 text-gray-300" aria-label="Fechar lembrete">✕</button>
+</div>
+
+<!-- RSVP -->
+<section id="rsvp" data-page="confirmar" class="py-10 bg-gradient-to-b from-transparent via-purple-950/25 to-[#0b0614] px-4">
+  <div class="max-w-3xl mx-auto glass-card p-6 md:p-12 rounded-3xl border border-purple-500/30 shadow-2xl relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="text-center space-y-3 mb-10 relative z-10">
+      <span class="text-purple-300 text-sm font-semibold" id="step-indicator">Passo 1 de 3</span>
+      <h2 class="text-3xl md:text-5xl font-black text-white" id="rsvp-title">Alistamento oficial</h2>
+      <p class="text-gray-400 max-w-md mx-auto" id="rsvp-subtitle">Teus dados pra eu te botar na lista certa 💜</p>
+    </div>
+
+    <form id="rsvp-form" class="relative z-10" novalidate>
+      <!-- PASSO 1 -->
+      <div id="step-1" class="step space-y-6">
+        <div class="p-4 rounded-2xl bg-purple-950/30 border border-purple-500/30 flex items-center justify-between gap-3 flex-wrap">
+          <div><div class="text-xs text-gray-400">Confirmando como</div><div class="font-bold text-white" id="me-line">—</div></div>
+          <button type="button" class="nav-btn" data-edit-me>Não é você? Trocar</button>
+        </div>
+        <label class="block"><span class="block text-sm text-gray-300 mb-2">Gênero&nbsp;*</span>
+          <select id="gender" class="field"><option value="" disabled selected>Selecione...</option><option>Feminino</option><option>Masculino</option></select>
+          <span class="block text-xs text-gray-500 mt-1.5">As casas separam lista feminina e masculina, avisa né.</span></label>
+        <div id="err-1" class="hidden p-4 rounded-xl bg-red-950/40 border border-red-500/50 text-red-200 text-sm font-semibold">Escolhe o gênero pra eu te botar na lista certa 🙏</div>
+        <button type="button" data-next="2" class="w-full py-5 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold shadow-xl hover:opacity-95 flex items-center justify-center gap-3">Escolher os dias <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- PASSO 2 -->
+      <div id="step-2" class="step space-y-6 hidden opacity-0">
+        <p class="text-sm text-amber-300 font-medium flex items-start gap-2"><i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> <span><b>Marcar ao menos 1 dia!</b><br>Prazo de confirmação: até 18h de 02/12.<br>Obs: tem que ir em pelo menos 1 dia, mas o ideal é ir em 2! E a sexta não pode faltar 👀</span></p>
+        <div class="grid sm:grid-cols-2 gap-3" id="date-checkboxes"></div>
+        <div id="err-2" class="hidden p-4 rounded-xl bg-red-950/40 border border-red-500/50 text-red-200 text-sm font-semibold">Marca pelo menos uma noite pra continuar!</div>
+        <div class="flex gap-3">
+          <button type="button" data-next="1" class="w-1/3 py-5 rounded-2xl bg-white/10 text-white font-semibold hover:bg-white/20">Voltar</button>
+          <button type="button" data-next="3" class="w-2/3 py-5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-black flex items-center justify-center gap-2">Confirmar dias <i data-lucide="check" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+
+      <!-- PASSO 3 -->
+      <div id="step-3" class="step space-y-6 hidden opacity-0">
+        <div class="p-4 rounded-2xl bg-purple-950/30 border border-purple-500/30">
+          <div class="font-bold text-white">Confirmando: <span id="summary-name" class="text-purple-300"></span></div>
+          <div class="text-sm text-gray-300">Dias: <span id="summary-dates" class="text-white font-semibold"></span></div>
+        </div>
+        <div>
+          <div class="text-sm text-gray-300 mb-1">Quem é o teu bonde?</div>
+          <p class="text-sm text-gray-500 mb-4">Você já tá na lista de cada noite ✨ Adiciona quem vai contigo com nome completo e gênero, que já garanto o nome na lista.</p>
+          <div id="guest-days" class="space-y-4"></div>
+        </div>
+        <label class="block"><span class="block text-sm text-gray-300 mb-2">Recado pra aniversariante (opcional)</span>
+          <textarea id="message" rows="3" placeholder="Prometo não dar perrengue... 😇" class="field resize-none"></textarea></label>
+        <div class="flex gap-3">
+          <button type="button" data-next="2" class="w-1/3 py-5 rounded-2xl bg-white/10 text-white font-semibold hover:bg-white/20">Voltar</button>
+          <button type="submit" class="w-2/3 py-5 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-black shadow-2xl hover:opacity-95 flex items-center justify-center gap-2">Finalizar <i data-lucide="rocket" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <!-- SUCESSO -->
+      <div id="step-4" class="step space-y-6 hidden opacity-0 text-center">
+        <div class="text-6xl" aria-hidden="true">🎉</div>
+        <p class="text-gray-200">Falta só um toque, mano! Manda a confirmação no meu WhatsApp, a mensagem já vai pronta 🚀</p>
+        <a id="wa-link" href="#" target="_blank" rel="noopener" class="w-full py-5 rounded-2xl bg-[#25D366] text-black font-black text-lg flex items-center justify-center gap-3 hover:opacity-95"><i data-lucide="message-circle" class="w-6 h-6"></i> Enviar no WhatsApp</a>
+        <details class="text-left glass-card rounded-2xl p-4">
+          <summary class="cursor-pointer text-sm text-gray-300 font-semibold">O WhatsApp não abriu? Copia a mensagem</summary>
+          <pre id="wa-text" class="whitespace-pre-wrap text-sm text-gray-300 mt-3 font-sans"></pre>
+          <button type="button" id="copy-btn" class="nav-btn mt-3"><i data-lucide="copy" class="w-4 h-4"></i> <span>Copiar mensagem</span></button>
+          <p class="text-xs text-gray-500 mt-2">Cola numa conversa com +55 21 99592-3990.</p>
+        </details>
+        <button type="button" data-next="3" class="text-sm text-gray-400 underline">Voltar e editar</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="pt-12 pb-40 text-center space-y-4 border-t border-white/5">
+  <div class="flex justify-center gap-6 text-gray-600"><i data-lucide="shield-check" class="w-6 h-6"></i><i data-lucide="martini" class="w-6 h-6"></i><i data-lucide="sparkles" class="w-6 h-6"></i></div>
+  <p class="text-base text-gray-300 font-semibold">Vivendo a vida? Sim. Inimiga do fim? Super, total 💜</p>
+  <p class="text-sm text-gray-500">Trilha oficial: pop + pagode 🔥 · #IsaBeaWknd24</p>
+</footer>
+
+<script>
+{
+  /* ===== CONFIGURAÇÃO — edite aqui ===== */
+  const WHATSAPP = '5521995923990';
+  const NEXT = [
+    ['2026-12-03T20:30:00-03:00', 'Bday oficial · qui 03/12, 20h30 🥂'],
+    ['2026-12-04T22:00:00-03:00', 'Main Day · sex 04/12, 22h 🔥'],
+    ['2026-12-06T19:00:00-03:00', 'Viela · dom 06/12, 19h']
+  ].map(([t, l]) => ({ t: new Date(t), l }));
+  const PLACES = {
+    villa:    { nome: 'Villa Gávea (Gávea Samba Clube)', end: 'Planetário da Gávea · Av. Padre Leonel Franca, 240 · Gávea', q: 'Planetário da Gávea, Av. Padre Leonel Franca 240, Rio de Janeiro', ll: [-22.9787, -43.2296], copy: 'Av. Padre Leonel Franca, 240 - Gávea, Rio de Janeiro - RJ' },
+    aldeia:   { nome: 'Aldeia Lagoa', end: 'Parque dos Patins · Lagoa Rodrigo de Freitas', q: 'Aldeia Lagoa, Parque dos Patins, Lagoa, Rio de Janeiro', ll: [-22.97227, -43.21645], copy: 'Parque dos Patins, Av. Borges de Medeiros, s/n - Lagoa, Rio de Janeiro - RJ' },
+    labuta:   { nome: 'Labuta', end: 'Leblon · depois, pós secreto 🔒', q: 'Labuta Leblon, Rio de Janeiro', copy: 'Labuta - Leblon, Rio de Janeiro - RJ' },
+    caza:     { nome: 'Caza Lagoa', end: 'Parque dos Patins · Lagoa Rodrigo de Freitas', q: 'Caza Lagoa, Parque dos Patins, Lagoa, Rio de Janeiro', ll: [-22.97227, -43.21645], copy: 'Parque dos Patins, Av. Borges de Medeiros, s/n - Lagoa, Rio de Janeiro - RJ' },
+    viela:    { nome: 'Pagode da Viela (Bar do Ronaldo)', end: 'Rua do Monte, 22 · Gamboa', q: 'Rua do Monte 22, Gamboa, Rio de Janeiro', ll: [-22.89773, -43.19094], copy: 'Rua do Monte, 22 - Gamboa, Rio de Janeiro - RJ' }
+  };
+  // Prazos de confirmação
+    const PRAZO = new Date('2026-12-02T18:00:00-03:00');
+  const DAYS = [
+    { id: 'Quinta', nome: 'Isa Bea Bday Oficial', data: 'qui 03/12', sub: '💜 Pra quem me ama · 20h30 + pós secreto', cls: 'bg-purple-950/30 border-purple-500/40', tag: 'text-purple-300', prazo: PRAZO, prazoTxt: 'confirmar até 18h de qua 02/12', role: 'dia-quinta' },
+    { id: 'Sexta', nome: 'Main Day ⭐', data: 'sex 04/12', sub: '🍻 O dia que eu quero TODO MUNDO · 22h', cls: 'bg-emerald-950/30 border-emerald-500/40', tag: 'text-emerald-300', prazo: PRAZO, prazoTxt: 'confirmar até 18h de qua 02/12', role: 'dia-sexta' },
+    { id: 'Sábado', nome: 'Caza Lagoa', data: 'sáb 05/12', sub: '🌙 Pros baladeiros · à noite', cls: 'bg-fuchsia-950/30 border-fuchsia-500/40', tag: 'text-fuchsia-300', prazo: PRAZO, prazoTxt: 'confirmar até 18h de qua 02/12', role: 'dia-sabado' },
+    { id: 'Domingo', nome: 'Sobreviventes & Inimigos do Fim', data: 'dom 06/12', sub: '🥁 Pros tranquilos · 19h', cls: 'bg-cyan-950/30 border-cyan-500/40', tag: 'text-cyan-300', prazo: PRAZO, prazoTxt: 'confirmar até 18h de qua 02/12', role: 'dia-domingo' }
+  ];
+  /* ====================================== */
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const digits = s => String(s).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  const icons = () => { try { window.lucide && lucide.createIcons(); } catch (e) {} };
+  const enc = encodeURIComponent;
+  const wazeUrl = p => p.ll ? `https://waze.com/ul?ll=${p.ll[0]},${p.ll[1]}&navigate=yes` : `https://waze.com/ul?q=${enc(p.q)}&navigate=yes`;
+  const uberUrl = p => `https://m.uber.com/ul/?action=setPickup&pickup=my_location` + (p.ll ? `&dropoff%5Blatitude%5D=${p.ll[0]}&dropoff%5Blongitude%5D=${p.ll[1]}` : '') + `&dropoff%5Bnickname%5D=${enc(p.nome)}&dropoff%5Bformatted_address%5D=${enc(p.copy || p.q)}`;
+  const copyBtn = (p, icon) => `<button type="button" class="nav-btn copy-addr" data-addr="${esc(p.copy || p.q)}">${icon ? '<i data-lucide="copy" class="w-4 h-4"></i>' : ''}<span>Copiar endereço</span></button>`;
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.copy-addr'); if (!b) return;
+    const sp = b.querySelector('span'), t = b.dataset.addr;
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (err) {
+      try { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {}
+    }
+    sp.textContent = ok ? 'Copiado! ✓' : t; setTimeout(() => { sp.textContent = 'Copiar endereço'; }, 2500);
+  });
+
+  // Locais com botões de navegação
+  document.querySelectorAll('[data-places]').forEach(box => {
+    box.innerHTML = box.dataset.places.split(',').map(k => {
+      const p = PLACES[k], q = enc(p.q);
+      return `<div class="space-y-2">
+        <div class="font-bold text-white flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 accent-text shrink-0"></i>${esc(p.nome)}</div>
+        <div class="text-sm text-gray-400 pl-7">${esc(p.end)}</div>
+        <div class="flex flex-wrap gap-2 pl-7">
+          <a class="nav-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}"><i data-lucide="map" class="w-4 h-4"></i>Maps</a>
+          <a class="nav-btn" target="_blank" rel="noopener" href="${wazeUrl(p)}"><i data-lucide="navigation" class="w-4 h-4"></i>Waze</a>
+          <a class="nav-btn" target="_blank" rel="noopener" href="${uberUrl(p)}"><i data-lucide="car" class="w-4 h-4"></i>Uber</a>
+          ${copyBtn(p, true)}
+        </div></div>`;
+    }).join('');
+  });
+
+  // ===== MAPA DA TURNÊ =====
+  /* ===== CONFIRMADOS: números reais, atualizados à mão a partir do WhatsApp. 0 = balão escondido ===== */
+  const CONFIRMADOS = { qui: 4, sex: 4, sab: 15, dom: 3 };
+  const DAYKEY = { 'Quinta': 'qui', 'Sexta': 'sex', 'Sábado': 'sab', 'Domingo': 'dom', 'dia-quinta': 'qui', 'dia-sexta': 'sex', 'dia-sabado': 'sab', 'dia-domingo': 'dom' };
+  const sessionPlus = {};
+  let SERVER = null, lastTotal = null; // contagem real do Netlify (null no link do Claude)
+  const countOf = k => (CONFIRMADOS[k] || 0) + (SERVER ? (SERVER[k] || 0) : (sessionPlus[k] || 0));
+  const API = '/api/confirmados';
+  const onNetlify = !/claude\.(ai|site)|claudeusercontent|^file:/.test(location.href) && location.protocol.startsWith('http');
+  function applyServer(data, animate) {
+    if (!data || typeof data.total !== 'number') return;
+    const diff = lastTotal === null ? 0 : data.total - lastTotal;
+    SERVER = data; lastTotal = data.total;
+    renderCounts(); if (typeof renderMap === 'function') renderMap();
+    if (animate && diff > 0) floatPlus(Math.min(diff, 8));
+  }
+  async function pollCounts(animate) {
+    if (!onNetlify) return;
+    try { const r = await fetch(API, { cache: 'no-store' }); if (r.ok) applyServer(await r.json(), animate); } catch (e) {}
+  }
+  async function pushConfirm(tel, pessoas, extra) {
+    if (!onNetlify) return false;
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tel, pessoas, ...extra }) });
+      if (!r.ok) return false;
+      applyServer(await r.json(), true); return true;
+    } catch (e) { return false; }
+  }
+  const countTxt = n => n === 1 ? '1 já confirmou' : `${n} já confirmaram`;
+  function renderCounts() {
+    document.querySelectorAll('section[data-role]').forEach(sec => {
+      const k = DAYKEY[sec.dataset.role]; if (!k) return;
+      let b = sec.querySelector('.count-pill');
+      if (!b) { b = document.createElement('div'); b.className = 'count-pill'; const h = sec.querySelector('h3'); h.insertAdjacentElement('afterend', b); }
+      const n = countOf(k); b.textContent = '🔥 ' + countTxt(n); b.hidden = !n;
+    });
+    document.querySelectorAll('.date-check').forEach(c => {
+      const lab = c.closest('label'); const k = DAYKEY[c.value]; let b = lab.querySelector('.count-corner');
+      if (!b) { b = document.createElement('span'); b.className = 'count-corner'; lab.appendChild(b); }
+      const n = countOf(k); b.textContent = '🔥 ' + n; b.title = countTxt(n); b.hidden = !n;
+    });
+  }
+  function plusOne(keys) {
+    keys.forEach(k => { sessionPlus[k] = (sessionPlus[k] || 0) + 1; });
+    floatPlus(6);
+    renderCounts(); if (typeof renderMap === 'function') renderMap();
+  }
+  function floatPlus(qtd) {
+    for (let i = 0; i < qtd; i++) {
+      const el = document.createElement('div'); el.className = 'plus-one'; el.textContent = '+1';
+      el.style.left = (12 + Math.random() * 76) + 'vw'; el.style.animationDelay = (i * 0.18) + 's'; el.style.fontSize = (26 + Math.random() * 22) + 'px';
+      document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
+    }
+  }
+  const STOPS = [
+    { id: 'qui', tag: 'QUI · 03.12 · BDAY', label: 'Qui 03.12', date: '2026-12-03', titulo: 'Isa Bea Bday Oficial', hora: '20h30 Labuta Leblon · depois pós secreto 🔒', places: ['labuta'], color: '#b46bff', icon: 'taca', dot: [250, 560], st: [350, 635], rot: -8, go: 'dia-quinta', pos: 'Secreto 🔒 Tem pós, sim, mas só quem colar vai saber 🤫 E já aviso: vai ter combo 🍾😉', ring: 'BDAY OFICIAL · 03.12 · LEBLON · ' },
+    { id: 'sex', tag: 'SEX · 04.12 · MAIN DAY', label: 'Sex 04.12', date: '2026-12-04', titulo: 'Main Day: Villa Gávea', hora: '22h · Villa Gávea (Gávea Samba Clube)', places: ['villa'], color: '#34d399', icon: 'cadeado', dot: [196, 398], st: [180, 290], rot: -4, go: 'dia-sexta', pos: 'Pós? Será? 👀 Ainda não sei… vou saber na hora 🤭', ring: 'MAIN DAY · 04.12 · GÁVEA · ' },
+    { id: 'sab', tag: 'SÁB · 05.12', label: 'Sáb 05.12', date: '2026-12-05', titulo: 'Família + Caza Lagoa', hora: 'De dia em família · à noite Caza Lagoa 🌙', places: ['caza'], color: '#e879f9', icon: 'nota', dot: [318, 425], st: [448, 304], rot: 7, scale: .82, go: 'dia-sabado', pos: 'Pós? Quem sabe… 👀' },
+    { id: 'dom', tag: 'DOM · 06.12', label: 'Dom 06.12', date: '2026-12-06', titulo: 'Sobreviventes & Inimigos do Fim', hora: 'A partir das 19h · samba raiz', places: ['viela'], color: '#3ee0ff', icon: 'chopp', dot: [735, 150], st: [870, 200], rot: -6, go: 'dia-domingo', pos: 'Inimiga do fim… mas até eu preciso dormir 😴 Segunda tem prova e o corpo pede arrego 😭', ring: 'INIMIGOS DO FIM · 06.12 · VIELA · ' }
+  ];
+  const ROUTES = [
+    { to: 'sex', d: 'M250 560Q150 500 196 398' },
+    { to: 'sab', d: 'M196 398Q262 372 318 425' },
+    { to: 'dom', d: 'M318 425Q480 200 735 150' }
+  ];
+  const ICONS = {
+    taca: '<path d="M-10 -13H10C10 -2 5 3 0 3C-5 3 -10 -2 -10 -13Z"/><path d="M-9 -7H9" stroke-opacity=".6"/><path d="M0 3V12M-7 12H7"/>',
+    nota: '<ellipse cx="-7" cy="9" rx="5" ry="4"/><ellipse cx="8" cy="6" rx="5" ry="4"/><path d="M-2 9V-11L13 -14V6"/><path d="M-2 -5L13 -8"/>',
+    coroa: '<path d="M-14 9V-7L-7 0L0 -13L7 0L14 -7V9Z"/><path d="M-14 13H14"/><circle cx="0" cy="-15" r="1.6"/>',
+    pandeiro: '<circle r="13"/><circle r="8.5" stroke-dasharray="2 3"/><rect x="-3" y="-16" width="6" height="4" rx="1"/><rect x="-3" y="12" width="6" height="4" rx="1"/><rect x="-16" y="-2" width="4" height="4" rx="1"/><rect x="12" y="-2" width="4" height="4" rx="1"/>',
+    bateria: '<rect x="-15" y="-9" width="27" height="18" rx="3"/><path d="M14 -4V4"/><rect x="-11" y="-5" width="3" height="10" rx="1" fill="#ff3ea5" stroke="none"/><text x="2" y="25" text-anchor="middle" style="font-family:Unbounded,sans-serif;font-size:8px;font-weight:900" fill="currentColor" stroke="none">1%</text>',
+    sol: '<path d="M-15 6H15"/><path d="M-10 6A10 10 0 0 1 10 6"/><path d="M0 -12V-8M-11 -6L-8 -3M11 -6L8 -3M-15 0H-12M15 0H12"/><path d="M-9 12H9"/>',
+    brinde: '<path d="M-14 -12H-3L-4 10H-13Z"/><path d="M3 -12H14L13 10H4Z"/><path d="M-13 -5H-4M4 -5H13" stroke-opacity=".6"/><path d="M-1 -16L1 -20M-6 -17L-7 -21M5 -17L6 -21"/>',
+    cavaco: '<ellipse cx="-4" cy="6" rx="9" ry="8"/><circle cx="-4" cy="6" r="2.5"/><path d="M3 -1L15 -14"/><rect x="12" y="-19" width="5" height="7" rx="1" transform="rotate(42 14 -15)"/>',
+    chopp: '<path d="M-9 -7H9L7 15H-7Z"/><path d="M-11 -7C-13 -13 -7 -17 -3 -13C-1 -18 6 -18 7 -13C10 -16 14 -12 11 -7" /><path d="M-5 -1V10M0 0V11M5 -1V10" stroke-opacity=".45"/>',
+    porta: '<rect x="-9" y="-14" width="18" height="28" rx="1.5"/><path d="M-9 -14L4 -10V18L-9 14"/><circle cx="1" cy="3" r="1.4"/>',
+    cadeado: '<rect x="-10" y="-2" width="20" height="15" rx="2.5"/><path d="M-6 -2V-7A6 6 0 0 1 6 -7V-2"/><circle cx="0" cy="5" r="2"/>',
+    estrela: '<path d="M0 -14L4 -4L14 -4L6 2L9 13L0 6L-9 13L-6 2L-14 -4L-4 -4Z"/>'
+  };
+  let preview = false;
+  const dayStart = s => new Date(`${s.date}T00:00:00-03:00`);
+  function stateOf(s, now) {
+    if (preview) return 'past';
+    const a = dayStart(s), b = new Date(a.getTime() + 30 * 3600e3); // a noite vai até 6h do dia seguinte
+    return now < a ? 'future' : now < b ? 'today' : 'past';
+  }
+  const stampCore = (s, pid) => `
+        <circle r="51" fill="#fff"/>
+        <circle r="47" fill="#0e0619"/>
+        <circle class="ring" r="43" fill="none" stroke="${s.color}" stroke-width="3" filter="url(#glow)"/>
+        <circle r="25" fill="none" stroke="${s.color}" stroke-width="1.2" stroke-dasharray="1 3"/>
+        <path id="${pid}" d="M-34 0A34 34 0 1 1 34 0A34 34 0 1 1 -34 0" fill="none"/>
+        <text class="stamp-txt" fill="${s.color}" style="font-family:'Special Elite',monospace;font-size:10.5px;letter-spacing:2px"><textPath href="#${pid}" textLength="208" lengthAdjust="spacingAndGlyphs">${esc(s.ring)}</textPath></text>
+        <g fill="none" stroke="${s.color}" style="color:${s.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">${ICONS[s.icon]}</g>`;
+  const stampSVG = (s, i) => `
+    <g class="stop" data-stop="${s.id}" tabindex="0" role="button" aria-label="${esc(s.titulo + ', ' + s.label)}">
+      <line x1="${s.dot[0]}" y1="${s.dot[1]}" x2="${s.st[0]}" y2="${s.st[1]}" stroke="${s.color}" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 4"/>
+      <circle class="pulse" cx="${s.dot[0]}" cy="${s.dot[1]}" r="7" fill="${s.color}"/>
+      <circle cx="${s.dot[0]}" cy="${s.dot[1]}" r="6.5" fill="${s.color}" stroke="#0b0614" stroke-width="2"/>
+      <g class="sticker" transform="translate(${s.st[0]} ${s.st[1]}) rotate(${s.rot}) scale(${s.scale || .88})">${stampCore(s, 'ring-' + i)}</g>
+    </g>`;
+  const placeBlock = k => {
+    const p = PLACES[k], q = enc(p.q);
+    return `<div class="space-y-1.5 pt-2"><div class="font-bold text-white">${esc(p.nome)}</div><div class="text-sm text-gray-400">${esc(p.end)}</div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a class="nav-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Maps</a>
+        <a class="nav-btn" target="_blank" rel="noopener" href="${wazeUrl(p)}">Waze</a>
+        <a class="nav-btn" target="_blank" rel="noopener" href="${uberUrl(p)}">Uber</a>
+        ${copyBtn(p, false)}</div></div>`;
+  };
+  const statusChip = (st, s) => st === 'future' && s ? (() => { const d = Math.ceil((dayStart(s) - new Date()) / 864e5); return `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/5 text-gray-300 whitespace-nowrap">${d <= 1 ? 'amanhã' : 'em ' + d + ' dias'}</span>`; })() : st === 'today' ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-pink-500 text-white">hoje 🔥</span>'
+    : st === 'past' ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 text-white whitespace-nowrap">já foi ✓</span>'
+    : '<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/5 text-gray-400">em breve</span>';
+
+  const pop = $('#map-pop'), wrap = $('#map-wrap');
+  let openId = null;
+  function openPop(id) {
+    const now = new Date();
+    let html, color, at;
+    const s = STOPS.find(x => x.id === id); color = s.color; at = s.st;
+    html = `<div class="flex items-center justify-between gap-2"><span class="text-xs font-bold" style="color:${color}">${esc(s.tag)}</span>${statusChip(stateOf(s, now), s)}</div>
+      <h4 class="text-lg font-black text-white mt-1 leading-tight">${esc(s.titulo)}</h4><div class="text-sm text-gray-300">${esc(s.hora)}</div>
+      ${s.places.length > 1 ? '<div class="text-xs text-amber-300 pt-1">Um dos dois, decido essa semana:</div>' : ''}
+      ${s.places.map(placeBlock).join('')}
+      <div class="pt-3"><span class="pos-chip" style="font-size:13px">Pós? ${esc(s.pos)}</span></div>
+      <a href="#${s.go}" class="block text-sm font-semibold pt-3" style="color:${color}">Ver dress code e detalhes ↓</a>`;
+    pop.innerHTML = `<button type="button" class="pop-x absolute top-2 right-2 w-9 h-9 rounded-full hover:bg-white/10 text-gray-300" aria-label="Fechar">✕</button><div class="pr-8">${html}</div>`;
+    pop.style.borderColor = color;
+    pop.classList.remove('hidden');
+    pop.querySelector('.pop-x').addEventListener('click', closePop);
+    const W = wrap.clientWidth, H = wrap.clientHeight;
+    if (W < 640) { pop.classList.add('sheet'); }
+    else {
+      pop.classList.remove('sheet');
+      const x = at[0] / 1000 * W, y = at[1] / 700 * H, pw = pop.offsetWidth, ph = pop.offsetHeight;
+      pop.style.left = Math.min(Math.max(x - pw / 2, 8), W - pw - 8) + 'px';
+      const above = y - ph - 56, below = y + 56;
+      pop.style.top = (y > H / 2 ? Math.max(above, 8) : Math.min(below, H - ph - 8)) + 'px';
+    }
+    openId = id;
+  }
+  function closePop() { pop.classList.add('hidden'); openId = null; }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+  wrap.addEventListener('click', e => { if (!pop.contains(e.target) && !e.target.closest('.stop')) closePop(); });
+
+  function renderMap() {
+    const now = new Date();
+    const lit = id => stateOf(STOPS.find(s => s.id === id), now) !== 'future';
+    $('#routes').innerHTML = ROUTES.map(r => {
+      const on = lit(r.to), c = STOPS.find(s => s.id === r.to).color;
+      return `<path class="route ${on ? 'on' : 'off'}" d="${r.d}" ${on ? `stroke="${c}" filter="url(#glow)"` : ''}/>`;
+    }).join('');
+    $('#stops').innerHTML = STOPS.map((s, i) => stampSVG(s, i).replace('class="stop"', `class="stop ${stateOf(s, now)}"`)).join('') + STOPS.map(s => countOf(s.id) ? `<g transform="translate(${s.st[0] + 30} ${s.st[1] - 44})"><g class="count-bubble"><rect x="0" y="-15" width="${countOf(s.id) > 9 ? 62 : 54}" height="26" rx="13" fill="#ff3ea5" stroke="#fff" stroke-width="2"/><path d="M8 9L2 18L16 10Z" fill="#ff3ea5" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="5" y="5" width="14" height="5" fill="#ff3ea5"/><text x="${countOf(s.id) > 9 ? 31 : 27}" y="4" text-anchor="middle" fill="#fff" style="font:800 14px Inter,sans-serif">🔥 ${countOf(s.id)}</text></g></g>` : '').join('');
+    $('#stops').querySelectorAll('.stop').forEach(g => {
+      g.addEventListener('click', e => { e.stopPropagation(); openPop(g.dataset.stop); });
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPop(g.dataset.stop); } });
+    });
+    $('#tour-dates').innerHTML = STOPS.map(s => {
+      const st = stateOf(s, now), sub = s.places.map(k => PLACES[k].nome.split(' (')[0]).join(' ou ');
+      return `<li><button type="button" data-open="${s.id}" class="w-full text-left flex items-center gap-3 p-3 rounded-xl glass-card hover:bg-white/10 transition ${st === 'future' ? 'opacity-70' : ''}">
+        <span class="display text-sm font-black whitespace-nowrap w-24 shrink-0" style="color:${s.color}">${esc(s.label)}</span>
+        <span class="flex-1"><span class="block font-bold text-white text-sm">${esc(s.titulo)}</span><span class="block text-xs text-gray-400">${esc(sub)} · pós? 👀</span></span>
+        ${statusChip(st, s)}</button></li>`;
+    }).join('');
+    $('#tour-dates').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => openPop(b.dataset.open), 350);
+    }));
+    if (openId) openPop(openId);
+  }
+  $('#preview-btn').addEventListener('click', () => {
+    preview = !preview;
+    $('#preview-btn').setAttribute('aria-pressed', preview);
+    $('#preview-btn span').textContent = preview ? 'Voltar pro mapa de hoje' : 'Ver o mapa aceso';
+    renderMap();
+  });
+  renderMap();
+  $('#map-scroll').addEventListener('scroll', () => $('#drag-hint')?.remove(), { once: true });
+  setInterval(renderMap, 60000);
+
+  // Contagens
+  const parts = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 }; };
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const now = Date.now();
+    const nx = NEXT.find(e => e.t > now);
+    const p = parts(nx ? nx.t - now : 0);
+    ['d', 'h', 'm', 's'].forEach(k => { $(`[data-cd="${k}"]`).textContent = pad(p[k]); });
+    $('#countdown-label').textContent = nx ? `até a próxima parada · ${nx.l}` : now < new Date('2026-12-07T06:00:00-03:00') ? 'Última parada rolando agora 🔥' : 'O Weekend acabou… obrigada por tudo 💜';
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Calçadão de Copacabana (ondinhas)
+  {
+    const P = [[506, 578], [560, 590], [640, 565], [690, 525]], N = 150, waves = 26;
+    const bz = (t, k) => (1 - t) ** 3 * P[0][k] + 3 * (1 - t) ** 2 * t * P[1][k] + 3 * (1 - t) * t ** 2 * P[2][k] + t ** 3 * P[3][k];
+    const dz = (t, k) => 3 * (1 - t) ** 2 * (P[1][k] - P[0][k]) + 6 * (1 - t) * t * (P[2][k] - P[1][k]) + 3 * t ** 2 * (P[3][k] - P[2][k]);
+    let d = '';
+    for (let i = 0; i <= N; i++) {
+      const t = 0.04 + i / N * 0.92, dx = dz(t, 0), dy = dz(t, 1), l = Math.hypot(dx, dy);
+      const off = 7 + Math.sin(i / N * waves * Math.PI * 2) * 2.6;
+      const x = bz(t, 0) + dy / l * off, y = bz(t, 1) - dx / l * off;
+      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    $('#calcadao').innerHTML = `<path d="${d}" fill="none" stroke="#f5f5f5" stroke-opacity=".6" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
+
+  // ===== PASSAPORTE DE SELOS =====
+  // Código impresso no adesivo + token do QR code (link do site + #token)
+  const SELOS = {
+    porta: { code: 'SPOILER29', token: 'selo-pa7x2k', nome: 'Abertura', bonus: true },
+    sab: { code: 'CAZA0512', token: 'selo-sb3c8z', nome: 'Caza', bonus: true },
+    qui: { code: 'BDAY0312', token: 'selo-qa9k4m', nome: 'Bday Oficial' },
+    sex: { code: 'SAMBA04', token: 'selo-sx3m8p', nome: 'Main Day' },
+    dom: { code: 'FIM06', token: 'selo-dm5r7w', nome: 'Inimigos do Fim' }
+  };
+  const KEY = 'isabea-weekend-selos';
+  let got = {};
+  try { got = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { got = {}; }
+  const saveGot = () => { try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} };
+  let justGot = null;
+  function renderPassport() {
+    const main = ['qui', 'sex', 'dom'];
+    $('#passport').innerHTML = STOPS.map((s, i) => {
+      const sel = SELOS[s.id], has = !!got[s.id];
+      const inner = has
+        ? `<g transform="rotate(${s.rot})">${stampCore(s, 'pp-' + i)}</g>`
+        : `<circle r="47" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 5"/><text y="10" text-anchor="middle" fill="rgba(255,255,255,.35)" style="font-family:Unbounded,sans-serif;font-size:30px;font-weight:900">?</text>`;
+      return `<div class="pp-slot ${has && justGot === s.id ? 'got' : ''} text-center rounded-2xl p-3 ${has ? 'bg-white/5' : 'bg-black/30'} border border-white/10">
+        <svg viewBox="-56 -56 112 112" style="max-width:130px" class="w-full mx-auto ${has ? 'sticker' : ''}" aria-hidden="true">${inner}</svg>
+        <div class="text-sm font-bold text-white mt-2">${esc(sel.nome)}${sel.bonus ? ' <span class="text-xs font-semibold text-orange-300">bônus</span>' : ''}</div>
+        <div class="text-xs ${has ? '' : 'text-gray-500'}" style="${has ? 'color:' + s.color : ''}">${has ? 'carimbado ✓' : esc(s.label)}</div></div>`;
+    }).join('');
+    const c = main.filter(k => got[k]).length;
+    $('#pp-count').textContent = `${c}/3` + (got.porta ? ' +1' : '');
+    $('#pp-legend').classList.toggle('hidden', c < 3);
+  }
+  function unlock(id, how) {
+    const s = STOPS.find(x => x.id === id), msg = $('#code-msg');
+    if (new Date() < dayStart(s)) { msg.style.color = '#fda4af'; msg.textContent = `Calma, mano! Esse selo só abre no dia ${s.label.split(' ')[1].replace('.', '/')} 👀`; return; }
+    if (got[id]) { msg.style.color = '#c4b5fd'; msg.textContent = `Você já tem o selo ${SELOS[id].nome} ✓`; return; }
+    got[id] = new Date().toISOString(); saveGot(); justGot = id; renderPassport();
+    msg.style.color = s.color; msg.textContent = `Selo ${SELOS[id].nome} carimbado! TUDO ✨`;
+    if (how === 'qr') $('#passaporte').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('#code-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#code-input').value.trim().toUpperCase().replace(/\s+/g, '');
+    const hit = Object.keys(SELOS).find(k => SELOS[k].code === v);
+    if (!v) return;
+    if (!hit) { $('#code-msg').style.color = '#fda4af'; $('#code-msg').textContent = 'Hmm, esse código não existe 😭 Confere no adesivo!'; return; }
+    unlock(hit, 'code'); $('#code-input').value = '';
+  });
+  const fromHash = () => { const h = location.hash.slice(1); const hit = Object.keys(SELOS).find(k => SELOS[k].token === h); if (hit) setTimeout(() => unlock(hit, 'qr'), 400); };
+  renderPassport(); fromHash();
+  window.addEventListener('hashchange', fromHash);
+  document.querySelectorAll('[data-mini-stamp]').forEach(sv => { const s = STOPS.find(x => x.id === sv.dataset.miniStamp); sv.innerHTML = `<g class="sticker" transform="rotate(${s.rot})">${stampCore(s, 'mini-' + s.id)}</g>`; });
+
+  const familyInvite = false, checkFamily = () => {};
+
+  // Checkboxes de dias
+  function renderDays() {
+    const now = new Date();
+    $('#date-checkboxes').innerHTML = DAYS.map(d => {
+      const closed = now > d.prazo;
+      return `<label class="flex items-center gap-3 p-4 rounded-2xl border transition ${closed ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer hover:brightness-125'} ${d.cls}">
+        <input type="checkbox" class="date-check w-5 h-5 accent-purple-500 shrink-0" value="${esc(d.id)}" ${closed ? 'disabled' : ''}>
+        <span><span class="block font-bold text-white">${esc(d.nome || d.id)} <span class="font-normal text-gray-400">${esc(d.data)}</span></span>
+        <span class="block text-sm ${d.tag}">${esc(d.sub)}</span>
+        <span class="block text-xs mt-0.5 ${closed ? 'text-red-300' : 'text-gray-400'}">⏰ ${closed ? 'prazo encerrado, me chama no WhatsApp' : esc(d.prazoTxt)}</span></span></label>`;
+    }).join('');
+  }
+  renderDays();
+  renderCounts();
+  pollCounts(false);
+  if (onNetlify) setInterval(() => { if (!document.hidden) pollCounts(true); }, 30000);
+  $('#date-checkboxes').addEventListener('change', () => $('#err-2').classList.add('hidden'));
+
+  // Lembrete de confirmação
+  function renderReminder() {
+    const now = new Date(), bar = $('#reminder');
+    if (!bar || bar.dataset.closed) return;
+    let txt = '';
+    if (now < PRAZO) { const p = parts(PRAZO - now); txt = `Faltam ${p.d}d ${pad(p.h)}h! Confirma até 18h de qua 02/12 pra garantir seu nome na lista 💜`; }
+    if (!txt) { bar.classList.add('hidden'); return; }
+    $('#reminder-txt').textContent = txt; bar.classList.remove('hidden');
+  }
+  $('#reminder-x').addEventListener('click', () => { $('#reminder').dataset.closed = '1'; $('#reminder').classList.add('hidden'); });
+  renderReminder(); setInterval(renderReminder, 60000);
+  try { new IntersectionObserver(es => { const inView = es[0].isIntersecting; $('#reminder').style.display = inView ? 'none' : ''; }, { threshold: .05 }).observe($('#rsvp')); } catch (e) {}
+
+  const checkedDays = () => [...document.querySelectorAll('.date-check:checked')].map(c => c.value);
+  const me = () => ({ nome: `${$('#first-name').value.trim()} ${$('#last-name').value.trim()}`, genero: $('#gender').value });
+
+  // Acompanhantes por dia
+  const guestRow = (day, g = { nome: '', genero: '' }) => {
+    const row = document.createElement('div');
+    row.className = 'guest grid grid-cols-[1fr_auto_auto] gap-2 items-center';
+    row.innerHTML = `<input type="text" class="field g-name" placeholder="Nome completo" aria-label="Nome do acompanhante">
+      <select class="field g-gen !w-auto" aria-label="Gênero do acompanhante"><option value="">Gênero</option><option>Feminino</option><option>Masculino</option></select>
+      <button type="button" class="g-del nav-btn !px-3" aria-label="Remover"><i data-lucide="x" class="w-4 h-4"></i></button>`;
+    row.querySelector('.g-name').value = g.nome; row.querySelector('.g-gen').value = g.genero;
+    row.querySelector('.g-del').addEventListener('click', () => row.remove());
+    return row;
+  };
+  const saved = {};
+  const MAX_HOMENS = 2;
+  const overMen = b => me().genero === 'Masculino' && [...b.querySelectorAll('.g-gen')].filter(x => x.value === 'Masculino').length > MAX_HOMENS;
+  function buildGuests() {
+    document.querySelectorAll('.day-block').forEach(b => {
+      saved[b.dataset.day] = [...b.querySelectorAll('.guest')].map(r => ({ nome: r.querySelector('.g-name').value, genero: r.querySelector('.g-gen').value }));
+    });
+    const days = checkedDays(), m = me();
+    $('#summary-name').textContent = m.nome;
+    $('#summary-dates').textContent = days.join(', ');
+    const box = $('#guest-days'); box.innerHTML = '';
+    days.forEach(day => {
+      const d = DAYS.find(x => x.id === day);
+      const b = document.createElement('div');
+      b.className = 'day-block p-4 md:p-5 rounded-2xl bg-black/40 border border-white/10 space-y-3'; b.dataset.day = day;
+      b.innerHTML = `<div class="flex items-center justify-between border-b border-white/10 pb-2 gap-2">
+          <span class="font-bold ${d.tag}">${esc(d.nome || day)} · ${esc(d.data)}</span><span class="text-xs text-gray-400">Lista</span></div>
+        <div class="text-sm text-gray-300 flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-green-400"></i><span class="me-name"></span></div>
+        <div class="guests space-y-2"></div>
+        <p class="limit-msg hidden text-sm font-semibold text-amber-200">Limite atingido pra esse dia 😅</p>
+        <button type="button" class="add nav-btn"><i data-lucide="user-plus" class="w-4 h-4"></i>Adicionar acompanhante</button>`;
+      b.querySelector('.me-name').textContent = `${m.nome} (${m.genero})`;
+      const list = b.querySelector('.guests');
+      (saved[day] || []).forEach(g => list.appendChild(guestRow(day, g)));
+      list.addEventListener('change', e => {
+        const sel = e.target.closest('.g-gen'); if (!sel) return;
+        const msg = b.querySelector('.limit-msg');
+        if (sel.value === 'Masculino' && overMen(b)) { sel.value = ''; msg.classList.remove('hidden'); setTimeout(() => msg.classList.add('hidden'), 4000); }
+      });
+      b.querySelector('.add').addEventListener('click', () => { list.appendChild(guestRow(day)); icons(); list.lastElementChild.querySelector('input').focus(); });
+      box.appendChild(b);
+    });
+    icons();
+  }
+
+  // Mensagem do WhatsApp
+  function buildMessage() {
+    const m = me();
+    const L = ['*CONFIRMAÇÃO · B-DAY SEASON: ISA BEA*', '', `*Nome:* ${m.nome}`, `*Gênero:* ${m.genero}`, `*WhatsApp:* ${$('#whatsapp').value.trim()}`];
+    L.push('', '*LISTAS*');
+    document.querySelectorAll('.day-block').forEach(b => {
+      const gs = [...b.querySelectorAll('.guest')].map(r => ({ n: r.querySelector('.g-name').value.trim(), g: r.querySelector('.g-gen').value })).filter(x => x.n);
+      const dd = DAYS.find(x => x.id === b.dataset.day);
+      L.push('', `_${dd ? dd.nome + ' (' + dd.data + ')' : b.dataset.day}_`);
+      [`${m.nome} (${m.genero[0] || '?'})`, ...gs.map(x => `${x.n} (${x.g ? x.g[0] : '?'})`)].forEach(n => L.push(`- ${n}`));
+    });
+    const rec = $('#message').value.trim();
+    if (rec) L.push('', `*Recado:* ${rec}`);
+    return L.join('\n');
+  }
+
+
+  // Navegação entre passos
+  const TITLES = ['Alistamento oficial', 'Quais noites?', 'MONTA SEU BONDE', 'TUDO! Quase lá'];
+  const SUBS = ['Teus dados pra eu te botar na lista certa 💜', 'Em quais noites você vai colar? 👀', 'Quem vai contigo em cada noite? 👀', 'Só falta mandar pra mim 🙏'];
+  function go(n) {
+    if (n === 2 && !$('#step-1').classList.contains('hidden')) {
+      const ok = !!$('#gender').value;
+      $('#err-1').classList.toggle('hidden', ok); if (!ok) return;
+      checkFamily();
+    }
+    if (n === 3 && !$('#step-2').classList.contains('hidden')) {
+      const ok = checkedDays().length > 0;
+      $('#err-2').classList.toggle('hidden', ok); if (!ok) return;
+      buildGuests();
+    }
+    document.querySelectorAll('.step').forEach(el => el.classList.add('hidden', 'opacity-0'));
+    const t = $(`#step-${n}`); t.classList.remove('hidden'); requestAnimationFrame(() => t.classList.remove('opacity-0'));
+    $('#step-indicator').textContent = n < 4 ? `Passo ${n} de 3` : 'Confirmação pronta';
+    $('#rsvp-title').textContent = TITLES[n - 1];
+    $('#rsvp-subtitle').textContent = SUBS[n - 1];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(+b.dataset.next)));
+
+  let lastSent = '';
+  $('#rsvp-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [...document.querySelectorAll('.day-block')].filter(overMen);
+    if (bad.length) { bad.forEach(b => b.querySelector('.limit-msg').classList.remove('hidden')); bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    const txt = buildMessage();
+    const m = me();
+    const listas = [...document.querySelectorAll('.day-block')].map(b => b.dataset.day + ': ' + [m.nome, ...[...b.querySelectorAll('.guest')].filter(r => r.querySelector('.g-name').value.trim()).map(r => r.querySelector('.g-name').value.trim() + (r.querySelector('.g-gen').value ? ' (' + r.querySelector('.g-gen').value[0] + ')' : ''))].join('; ')).join('\n');
+    if (txt !== lastSent) {
+      const pessoas = {};
+      document.querySelectorAll('.day-block').forEach(b => { const k = DAYKEY[b.dataset.day]; if (k) pessoas[k] = 1 + [...b.querySelectorAll('.g-name')].filter(i => i.value.trim()).length; });
+      const listasDia = {};
+      document.querySelectorAll('.day-block').forEach(b => { const k = DAYKEY[b.dataset.day]; if (k) listasDia[k] = [...b.querySelectorAll('.guest')].map(r => ({ nome: r.querySelector('.g-name').value.trim(), genero: r.querySelector('.g-gen').value })).filter(x => x.nome); });
+      pushConfirm($('#whatsapp').value, pessoas, { nome: m.nome, genero: m.genero, listas: listasDia, recado: $('#message').value.trim() }).then(ok => { if (!ok) plusOne(Object.keys(pessoas)); });
+    }
+    if (txt !== lastSent) sendNetlify('confirmacao', { nome: m.nome, whatsapp: $('#whatsapp').value.trim(), perfil: meSaved && meSaved.perfil ? ROLES[meSaved.perfil].perfil : '', genero: m.genero, dias: checkedDays().join(', '), listas, recado: $('#message').value.trim(), mensagem: txt });
+    lastSent = txt;
+    $('#wa-text').textContent = txt;
+    $('#wa-link').href = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${enc(txt)}`;
+    go(4);
+  });
+  $('#copy-btn').addEventListener('click', async () => {
+    const span = $('#copy-btn span');
+    try { await navigator.clipboard.writeText($('#wa-text').textContent); span.textContent = 'Copiado!'; }
+    catch (e) { span.textContent = 'Seleciona o texto e copia'; }
+    setTimeout(() => { span.textContent = 'Copiar mensagem'; }, 2500);
+  });
+
+  // Envia pro Netlify Forms (no link do Claude isso só falha em silêncio)
+  const sendNetlify = (formName, data) => {
+    try {
+      const body = new URLSearchParams({ 'form-name': formName, ...data }).toString();
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).catch(() => {});
+    } catch (e) {}
+  };
+
+  // ===== ENTRADA + PÁGINAS =====
+  const ME_KEY = 'isabea-bday-me';
+  let meSaved = null;
+  try { meSaved = JSON.parse(localStorage.getItem(ME_KEY) || 'null'); } catch (e) { meSaved = null; }
+  const registered = () => !!(meSaved && meSaved.nome && meSaved.tel);
+  function fillMe() {
+    if (!registered()) return;
+    $('#first-name').value = meSaved.nome; $('#last-name').value = meSaved.sobrenome || ''; $('#whatsapp').value = meSaved.tel;
+    $('#me-line').textContent = `${meSaved.nome} ${meSaved.sobrenome || ''} · ${meSaved.tel}`;
+    $('#hello').textContent = `Oi, ${meSaved.nome}! 💜`;
+  }
+  const PAGES = ['inicio', 'mapa', 'roteiro', 'selos', 'confirmar'];
+  let pending = '';
+  const openGate = () => { ['gate-form', 'quiz-panel', 'quiz-result'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== 'gate-form')); $('#gate').classList.remove('hidden'); setTimeout(() => $('#first-name').focus(), 50); };
+  const closeGate = () => $('#gate').classList.add('hidden');
+  function showPage(page, target) {
+    document.querySelectorAll('[data-page]').forEach(el => { el.hidden = !el.dataset.page.split(' ').includes(page); });
+    $('#topbar').classList.toggle('hidden', page === 'inicio');
+    $('#tabbar').classList.remove('hidden');
+    document.querySelectorAll('[data-tab]').forEach(t => t.classList.toggle('active', t.dataset.tab === page));
+    $('#reminder').style.display = page === 'confirmar' ? 'none' : '';
+    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    else window.scrollTo(0, 0);
+    if (page === 'mapa') renderMap();
+  }
+  function route() {
+    const h = location.hash.slice(1);
+    let page = 'inicio', target = null;
+    if (PAGES.includes(h)) page = h;
+    else if (Object.keys(SELOS).some(k => SELOS[k].token === h)) page = 'selos';
+    else if (h) { const el = document.getElementById(h); const pg = el && el.closest('[data-page]'); if (pg) { page = pg.dataset.page.split(' ')[0]; target = el; } }
+    if (page !== 'inicio' && !registered()) { pending = h; showPage('inicio'); openGate(); return; }
+    closeGate(); showPage(page, target);
+  }
+  const ROLES = {
+    'dia-quinta':  { perfil: '💜 Pra quem me ama de verdade', titulo: 'Isa Bea Bday Oficial', data: 'Quinta, 03/12 · o dia do meu aniversário', dia: 'Quinta' },
+    'dia-sexta':   { perfil: '🍻 Pra quem quer ficar louco', titulo: 'Main Day: Villa Gávea', data: 'Sexta, 04/12 · main day', dia: 'Sexta' },
+    'dia-sabado':  { perfil: '🌙 Pros baladeiros', titulo: 'Família + Caza Lagoa', data: 'Sábado, 05/12 · à noite no Caza', dia: 'Sábado' },
+    'dia-domingo': { perfil: '🥁 Pros tranquilos', titulo: 'Sobreviventes & Inimigos do Fim', data: 'Domingo, 06/12 · Viela', dia: 'Domingo' }
+  };
+  const gatePanel = p => { ['gate-form', 'quiz-panel', 'quiz-result'].forEach(id => $('#' + id).classList.toggle('hidden', id !== p)); $('#gate').classList.remove('hidden'); };
+  const saveMe = () => { try { localStorage.setItem(ME_KEY, JSON.stringify(meSaved)); } catch (err) {} };
+  let entradaSent = false;
+  const sendEntrada = () => { if (entradaSent || !meSaved) return; entradaSent = true; sendNetlify('entrada', { nome: meSaved.nome, sobrenome: meSaved.sobrenome, whatsapp: meSaved.tel, quando: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }), pagina: pending || 'roteiro', perfil: meSaved.perfil ? ROLES[meSaved.perfil].perfil : 'pulou o quiz' }); };
+  function applyRole() {
+    const r = meSaved && meSaved.perfil;
+    document.querySelectorAll('.role-card').forEach(c => { const mine = c.dataset.role === r; c.classList.toggle('is-mine', mine); c.querySelector('.role-star')?.classList.toggle('hidden', !mine); });
+    const box = $('#my-role');
+    if (r && ROLES[r]) {
+      box.className = 'inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-fuchsia-500/15 border border-fuchsia-400/40 text-sm';
+      box.innerHTML = '';
+      const t = document.createElement('span'); t.className = 'text-white'; t.textContent = `Seu rolê ideal: ${ROLES[r].titulo} ⭐`;
+      const a = document.createElement('a'); a.href = '#' + r; a.className = 'font-bold text-fuchsia-200 underline'; a.textContent = 'ver';
+      box.append(t, a);
+    } else box.className = 'hidden';
+    document.querySelectorAll('.date-check').forEach(cb => { if (r && ROLES[r] && cb.value === ROLES[r].dia && !cb.disabled && !cb.dataset.touched) cb.checked = true; });
+  }
+  function showResult(r) {
+    const R = ROLES[r];
+    $('#qr-perfil').textContent = R.perfil; $('#qr-title').textContent = R.titulo; $('#qr-date').textContent = R.data;
+    gatePanel('quiz-result');
+  }
+  document.querySelectorAll('.quiz-opt').forEach(b => b.addEventListener('click', () => {
+    meSaved.perfil = b.dataset.role; saveMe(); sendEntrada(); applyRole(); showResult(b.dataset.role);
+  }));
+  $('#quiz-skip').addEventListener('click', () => { sendEntrada(); closeGate(); location.hash = pending || 'roteiro'; });
+  $('#qr-mine').addEventListener('click', () => { closeGate(); const h = meSaved.perfil; if (location.hash.slice(1) === h) route(); else location.hash = h; });
+  $('#qr-all').addEventListener('click', () => { closeGate(); if (location.hash.slice(1) === 'roteiro') route(); else location.hash = 'roteiro'; });
+  document.querySelectorAll('[data-open-quiz]').forEach(b => b.addEventListener('click', () => {
+    if (!registered()) { pending = 'roteiro'; gatePanel('gate-form'); setTimeout(() => $('#first-name').focus(), 50); }
+    else gatePanel('quiz-panel');
+  }));
+  $('#date-checkboxes').addEventListener('change', e => { if (e.target.classList.contains('date-check')) e.target.dataset.touched = '1'; });
+
+  $('#gate-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = $('#first-name').value.trim(), sobrenome = $('#last-name').value.trim(), tel = $('#whatsapp').value.trim();
+    const ok = nome && sobrenome && tel.replace(/\D/g, '').length >= 10;
+    $('#gate-err').classList.toggle('hidden', !!ok); if (!ok) return;
+    const prev = meSaved && meSaved.perfil;
+    meSaved = { nome, sobrenome, tel, em: new Date().toISOString(), perfil: prev || '' };
+    saveMe(); fillMe();
+    if (!meSaved.perfil) { gatePanel('quiz-panel'); return; }
+    sendEntrada(); closeGate();
+    if (pending && location.hash.slice(1) === pending) route(); else location.hash = pending || 'roteiro';
+  });
+  $('#gate-back').addEventListener('click', () => { closeGate(); pending = ''; if (location.hash) location.hash = 'inicio'; });
+  document.querySelectorAll('[data-edit-me]').forEach(b => b.addEventListener('click', () => { pending = 'confirmar'; openGate(); }));
+  window.addEventListener('hashchange', route);
+  {
+    const bg = $('#isa-bg'); let ticking = false;
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const move = () => { ticking = false; if (!bg || bg.hidden || still) return; bg.style.transform = `translate3d(0,${-window.scrollY * 0.45}px,0)`; };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(move, 80));
+  }
+  fillMe(); applyRole(); route();
+
+  icons();
+}
+</script>
+</body>
+</html>
